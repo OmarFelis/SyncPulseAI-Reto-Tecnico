@@ -1,0 +1,15 @@
+# Entorno y secretos locales
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Flutter y Dart
+.dart_tool/
+.flutter-plugins-dependencies
+frontend/build/

@@ -1,0 +1,1508 @@
+//1
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ENABLE_DEMO_AUTH=true ENABLE_API_DOCS=true ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+INFO:     Started server process [19813]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:42540 - "GET /api/v1/system/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42544 - "GET /api/v1/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:42554 - "GET /api/v1/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:42556 - "POST /api/v1/auth/demo-session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42570 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42582 - "POST /api/v1/auth/demo-session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42588 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42590 - "GET /api/v1/projects/corepay/topology HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:42600 - "GET /api/v1/projects/otro-proyecto/topology HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:42610 - "GET /api/v1/projects/corepay/topology HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42626 - "GET /api/v1/internal/integration/health HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:42642 - "GET /api/v1/internal/integration/health HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:42644 - "GET /api/v1/internal/integration/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42654 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42658 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42710 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42710 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49722 - "GET /api/v1/system/ai-status HTTP/1.1" 404 Not Found
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [19813]
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ENABLE_DEMO_AUTH=true ENABLE_API_DOCS=true ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+INFO:     Started server process [50801]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57682 - "GET /api/v1/system/ai-statusC HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:38886 - "GET /api/v1/system/ai-status+ HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58152 - "GET /api/v1/system/ai-status%c3%a7 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58154 - "GET /api/v1/system/ai-status HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:48038 - "GET /api/v1/system/ai-status HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:48038 - "POST /api/v1/auth/demo-session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48038 - "GET /api/v1/system/ai-status HTTP/1.1" 200 OK
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [50801]
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ cd "$HOME/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend"
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ENABLE_DEMO_AUTH=true ENABLE_API_DOCS=true ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+INFO:     Started server process [51893]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51502 - "GET /api/v1/system/ai-status HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51502 - "POST /api/v1/auth/demo-session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51502 - "GET /api/v1/system/ai-status HTTP/1.1" 200 OK
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [51893]
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ cd "$HOME/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend"
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ENABLE_DEMO_AUTH=true ENABLE_API_DOCS=true ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+INFO:     Started server process [52387]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53328 - "GET /api/v1/system/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53328 - "POST /api/v1/auth/demo-session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53328 - "POST /api/v1/ingest/github HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53328 - "POST /api/v1/ingest/github HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:53334 - "POST /api/v1/ingest/github HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:53328 - "GET /api/v1/ingest/events/6b13c593dcccddbc9f0d77d6 HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53328 - "GET /api/v1/ingest/events/6b13c593dcccddbc9f0d77d6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53328 - "POST /api/v1/ingest/conversations HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:53328 - "POST /api/v1/ingest/github HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:53328 - "GET /api/v1/ingest/events/6b13c593dcccddbc9f0d77d8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53328 - "GET /api/v1/ingest/events/6b13c594dcccddbc9f0d77d9 HTTP/1.1" 200 OK
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [52387]
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ENABLE_DEMO_AUTH=true ENABLE_API_DOCS=true ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+INFO:     Started server process [52781]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52424 - "GET /api/v1/system/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52424 - "POST /api/v1/auth/demo-session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52424 - "POST /api/v1/ingest/github HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52424 - "POST /api/v1/ingest/github HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:52426 - "POST /api/v1/ingest/github HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:52424 - "GET /api/v1/ingest/events/6b13c6b72f3261ec0df2193d HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52424 - "GET /api/v1/ingest/events/6b13c6b72f3261ec0df2193d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52424 - "POST /api/v1/ingest/conversations HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:52424 - "POST /api/v1/ingest/github HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:52424 - "GET /api/v1/ingest/events/6b13c6b72f3261ec0df2193f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52424 - "GET /api/v1/ingest/events/6b13c6b72f3261ec0df2193f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52424 - "GET /api/v1/ingest/events/6b13c6b72f3261ec0df21940 HTTP/1.1" 200 OK
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [52781]
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ cd "$HOME/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend"
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ENABLE_DEMO_AUTH=true ENABLE_API_DOCS=true ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+INFO:     Started server process [53347]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:40578 - "GET /api/v1/system/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40578 - "POST /api/v1/auth/demo-session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40578 - "GET /api/v1/system/ai-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40578 - "POST /api/v1/ingest/conversations HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:40578 - "GET /api/v1/ingest/events/6b13c90d470d490c1b3b6413 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40578 - "GET /api/v1/ingest/events/6b13c90d470d490c1b3b6413 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40578 - "GET /api/v1/ingest/events/6b13c90d470d490c1b3b6413 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40578 - "GET /api/v1/ingest/events/6b13c90d470d490c1b3b6413 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40578 - "GET /api/v1/ingest/events/6b13c90d470d490c1b3b6413 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40578 - "GET /api/v1/ingest/events/6b13c90d470d490c1b3b6413 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40578 - "GET /api/v1/ingest/events/6b13c90d470d490c1b3b6413 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40578 - "POST /api/v1/ingest/conversations HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:40578 - "POST /api/v1/ingest/github HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:40578 - "GET /api/v1/ingest/events/6b13c910470d490c1b3b6416 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40578 - "GET /api/v1/ingest/events/6b13c910470d490c1b3b6416 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40578 - "GET /api/v1/ingest/events/6b13c910470d490c1b3b6416 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40578 - "GET /api/v1/ingest/events/6b13c910470d490c1b3b6416 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40578 - "GET /api/v1/ingest/events/6b13c910470d490c1b3b6416 HTTP/1.1" 200 OK
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [53347]
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ cd "$HOME/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend"
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ENABLE_DEMO_AUTH=true ENABLE_API_DOCS=true ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+INFO:     Started server process [54287]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:33932 - "GET /api/v1/system/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "POST /api/v1/auth/demo-session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "GET /api/v1/system/ai-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "POST /api/v1/ingest/conversations HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:33932 - "GET /api/v1/ingest/events/6b13cb788b250a8eda8154fb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "GET /api/v1/ingest/events/6b13cb788b250a8eda8154fb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "GET /api/v1/ingest/events/6b13cb788b250a8eda8154fb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "GET /api/v1/ingest/events/6b13cb788b250a8eda8154fb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "GET /api/v1/ingest/events/6b13cb788b250a8eda8154fb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "GET /api/v1/ingest/events/6b13cb788b250a8eda8154fb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "GET /api/v1/ingest/events/6b13cb788b250a8eda8154fb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "GET /api/v1/ingest/events/6b13cb788b250a8eda8154fb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "GET /api/v1/ingest/events/6b13cb788b250a8eda8154fb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "GET /api/v1/ingest/events/6b13cb788b250a8eda8154fb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "GET /api/v1/ingest/events/6b13cb788b250a8eda8154fb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "GET /api/v1/ingest/events/6b13cb788b250a8eda8154fb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "POST /api/v1/ingest/github HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:33932 - "GET /api/v1/ingest/events/6b13cb7f8b250a8eda8154fe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "GET /api/v1/ingest/events/6b13cb7f8b250a8eda8154fe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "GET /api/v1/ingest/events/6b13cb7f8b250a8eda8154fe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "GET /api/v1/ingest/events/6b13cb7f8b250a8eda8154fe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "GET /api/v1/ingest/events/6b13cb7f8b250a8eda8154fe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "GET /api/v1/ingest/events/6b13cb7f8b250a8eda8154fe HTTP/1.1" 200 OK
+Cruce del evento 6b13cb7f8b250a8eda8154fe falló con CROSS_JUDGE_ERROR.
+INFO:     127.0.0.1:33932 - "GET /api/v1/ingest/events/6b13cb7f8b250a8eda8154fe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "GET /api/v1/ingest/events/6b13cb7f8b250a8eda8154fe HTTP/1.1" 200 OK
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [54287]
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ENABLE_DEMO_AUTH=true ENABLE_API_DOCS=true ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+INFO:     Started server process [54798]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:47230 - "GET /api/v1/system/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "POST /api/v1/auth/demo-session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "GET /api/v1/system/ai-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "POST /api/v1/ingest/conversations HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:47230 - "GET /api/v1/ingest/events/6b13ccd60646454bb7a9f646 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "GET /api/v1/ingest/events/6b13ccd60646454bb7a9f646 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "GET /api/v1/ingest/events/6b13ccd60646454bb7a9f646 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "GET /api/v1/ingest/events/6b13ccd60646454bb7a9f646 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "GET /api/v1/ingest/events/6b13ccd60646454bb7a9f646 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "GET /api/v1/ingest/events/6b13ccd60646454bb7a9f646 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "GET /api/v1/ingest/events/6b13ccd60646454bb7a9f646 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "GET /api/v1/ingest/events/6b13ccd60646454bb7a9f646 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "GET /api/v1/ingest/events/6b13ccd60646454bb7a9f646 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "POST /api/v1/ingest/github HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:47230 - "GET /api/v1/ingest/events/6b13ccdb0646454bb7a9f649 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "GET /api/v1/ingest/events/6b13ccdb0646454bb7a9f649 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "GET /api/v1/ingest/events/6b13ccdb0646454bb7a9f649 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "GET /api/v1/ingest/events/6b13ccdb0646454bb7a9f649 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "GET /api/v1/ingest/events/6b13ccdb0646454bb7a9f649 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "GET /api/v1/ingest/events/6b13ccdb0646454bb7a9f649 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "GET /api/v1/ingest/events/6b13ccdb0646454bb7a9f649 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "GET /api/v1/ingest/events/6b13ccdb0646454bb7a9f649 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "GET /api/v1/ingest/events/6b13ccdb0646454bb7a9f649 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "GET /api/v1/ingest/events/6b13ccdb0646454bb7a9f649 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47230 - "GET /api/v1/ingest/events/6b13ccdb0646454bb7a9f649 HTTP/1.1" 200 OK
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [54798]
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ENABLE_DEMO_AUTH=true ENABLE_API_DOCS=true ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+INFO:     Started server process [55357]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56978 - "GET /api/v1/system/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "POST /api/v1/auth/demo-session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/system/ai-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "POST /api/v1/ingest/conversations HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce513737554353781100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce513737554353781100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce513737554353781100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce513737554353781100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce513737554353781100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce513737554353781100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce513737554353781100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce513737554353781100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "POST /api/v1/ingest/github HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce563737554353781103 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce563737554353781103 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce563737554353781103 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce563737554353781103 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce563737554353781103 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce563737554353781103 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce563737554353781103 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce563737554353781103 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce563737554353781103 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce563737554353781103 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "POST /api/v1/ingest/github HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce5c3737554353781106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "POST /api/v1/ingest/github HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:56978 - "POST /api/v1/ingest/conversations HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56978 - "GET /api/v1/ingest/events/6b13ce70373755435378110a HTTP/1.1" 200 OK
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+^CINFO:     Application shutdown complete.
+INFO:     Finished server process [55357]
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ENABLE_DEMO_AUTH=true ENABLE_API_DOCS=true ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+INFO:     Started server process [56057]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:36008 - "GET /api/v1/system/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36008 - "POST /api/v1/auth/demo-session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36008 - "GET /api/v1/system/ai-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36008 - "POST /api/v1/ingest/conversations HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:36008 - "GET /api/v1/ingest/events/6b13d00c4c69d21435b2dd13 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36008 - "GET /api/v1/ingest/events/6b13d00c4c69d21435b2dd13 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36008 - "GET /api/v1/ingest/events/6b13d00c4c69d21435b2dd13 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36008 - "GET /api/v1/ingest/events/6b13d00c4c69d21435b2dd13 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36008 - "POST /api/v1/ingest/github HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:36008 - "GET /api/v1/ingest/events/6b13d0154c69d21435b2dd16 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36008 - "GET /api/v1/ingest/events/6b13d0154c69d21435b2dd16 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36008 - "GET /api/v1/ingest/events/6b13d0154c69d21435b2dd16 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36008 - "GET /api/v1/ingest/events/6b13d0154c69d21435b2dd16 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36008 - "GET /api/v1/ingest/events/6b13d0154c69d21435b2dd16 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36008 - "GET /api/v1/ingest/events/6b13d0154c69d21435b2dd16 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36008 - "GET /api/v1/ingest/events/6b13d0154c69d21435b2dd16 HTTP/1.1" 200 OK
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+^CINFO:     Application shutdown complete.
+INFO:     Finished server process [56057]
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ^C
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ^C^C
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ENABLE_DEMO_AUTH=true ENABLE_API_DOCS=true ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+INFO:     Started server process [56835]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:38160 - "GET /api/v1/system/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "POST /api/v1/auth/demo-session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "GET /api/v1/system/ai-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "POST /api/v1/ingest/conversations HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:38160 - "GET /api/v1/ingest/events/6b13d19e44a8a0f259c4830f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "GET /api/v1/ingest/events/6b13d19e44a8a0f259c4830f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "GET /api/v1/ingest/events/6b13d19e44a8a0f259c4830f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "GET /api/v1/ingest/events/6b13d19e44a8a0f259c4830f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "POST /api/v1/ingest/github HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:38160 - "GET /api/v1/ingest/events/6b13d1a644a8a0f259c48312 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "GET /api/v1/ingest/events/6b13d1a644a8a0f259c48312 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "GET /api/v1/ingest/events/6b13d1a644a8a0f259c48312 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "GET /api/v1/ingest/events/6b13d1a644a8a0f259c48312 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "POST /api/v1/ingest/github HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:38160 - "GET /api/v1/ingest/events/6b13d1ae44a8a0f259c48315 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "GET /api/v1/ingest/events/6b13d1ae44a8a0f259c48315 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "GET /api/v1/ingest/events/6b13d1ae44a8a0f259c48315 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "GET /api/v1/ingest/events/6b13d1ae44a8a0f259c48315 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "POST /api/v1/ingest/github HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:38160 - "POST /api/v1/ingest/conversations HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:38160 - "GET /api/v1/ingest/events/6b13d1b544a8a0f259c48319 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "GET /api/v1/ingest/events/6b13d1b544a8a0f259c48319 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "GET /api/v1/ingest/events/6b13d1b544a8a0f259c48319 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "GET /api/v1/ingest/events/6b13d1b544a8a0f259c48319 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "GET /api/v1/ingest/events/6b13d1b544a8a0f259c48319 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "GET /api/v1/ingest/events/6b13d1b544a8a0f259c48319 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "GET /api/v1/ingest/events/6b13d1b544a8a0f259c48319 HTTP/1.1" 200 OK
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [56835]
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m unittest discover -s tests -p 'test_project_views.py' -v
+test_new_card_creates_one_notification_and_active_replay_creates_none (test_project_views.ImpactNotificationTests.test_new_card_creates_one_notification_and_active_replay_creates_none) ... ok
+test_stale_impact_is_checked_before_any_write (test_project_views.ImpactNotificationTests.test_stale_impact_is_checked_before_any_write) ... ok
+test_governance_detail_resolves_legacy_module_and_serializes_event_id (test_project_views.ProjectViewTests.test_governance_detail_resolves_legacy_module_and_serializes_event_id) ... ok
+test_graph_reflects_highest_active_severity_for_each_module (test_project_views.ProjectViewTests.test_graph_reflects_highest_active_severity_for_each_module) ... ok
+test_terminal_transition_is_audited_and_retry_is_idempotent (test_project_views.ProjectViewTests.test_terminal_transition_is_audited_and_retry_is_idempotent) ... ok
+test_topology_rejects_unknown_module_owners (test_project_views.ProjectViewTests.test_topology_rejects_unknown_module_owners) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.005s
+
+OK
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ENABLE_DEMO_AUTH=true ENABLE_API_DOCS=true ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+INFO:     Started server process [58275]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:44868 - "GET /api/v1/system/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44868 - "GET /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/meetings HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:44868 - "GET /api/v1/projects/corepay/meetings HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:44868 - "GET /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/meetings?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44868 - "GET /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/meetings/6b13d4d3b97c57f083f0c39e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44868 - "GET /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/dependencies?module_id=mobile-checkout&severity=CRITICAL_BLOCKER HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44868 - "GET /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/dependencies/c7be82febef2292cbd24fc84af15fb3da575fcf5aa37dab5f706936fdc82554e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44868 - "GET /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/dependencies/graph HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44868 - "GET /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/notifications?unread_only=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44868 - "PATCH /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/notifications/mark-read HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44868 - "PATCH /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/notifications/mark-read HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44868 - "PATCH /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/dependencies/c7be82febef2292cbd24fc84af15fb3da575fcf5aa37dab5f706936fdc82554e/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44868 - "PATCH /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/dependencies/c7be82febef2292cbd24fc84af15fb3da575fcf5aa37dab5f706936fdc82554e/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44868 - "PATCH /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/dependencies/c7be82febef2292cbd24fc84af15fb3da575fcf5aa37dab5f706936fdc82554e/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44868 - "PATCH /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/dependencies/c7be82febef2292cbd24fc84af15fb3da575fcf5aa37dab5f706936fdc82554e/state HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:44868 - "GET /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/dependencies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44868 - "GET /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/dependencies?state=RESOLVED_ALIGNED HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44868 - "GET /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/dependencies/graph HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44868 - "GET /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/notifications?unread_only=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44868 - "GET /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/topology HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44868 - "PUT /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/topology HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:44868 - "PUT /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/topology HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44868 - "GET /api/v1/projects/t08-check-b2f58bba31c3428bb09715e4ffad8ba4/topology HTTP/1.1" 200 OK
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [58275]
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m unittest discover -s tests -p 'test_simulation.py' -v
+test_curated_scenarios_order_events_and_use_unique_keys (test_simulation.ScenarioTests.test_curated_scenarios_order_events_and_use_unique_keys) ... ok
+test_vector_results_and_live_events_are_scoped_to_their_run (test_simulation.ScenarioTests.test_vector_results_and_live_events_are_scoped_to_their_run) ... ok
+test_acceptance_persists_a_queued_batch_for_a_demo_project (test_simulation.SimulationTests.test_acceptance_persists_a_queued_batch_for_a_demo_project) ... ok
+test_processing_stops_after_a_failed_event (test_simulation.SimulationTests.test_processing_stops_after_a_failed_event) ... ok
+test_reset_only_deletes_finished_simulations_within_project (test_simulation.SimulationTests.test_reset_only_deletes_finished_simulations_within_project) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.008s
+
+OK
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ENABLE_DEMO_AUTH=true ENABLE_API_DOCS=true ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+INFO:     Started server process [59507]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51104 - "GET /api/v1/system/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51104 - "POST /api/v1/ingest/simulate HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51104 - "POST /api/v1/ingest/simulate HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:51104 - "POST /api/v1/ingest/simulate HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51104 - "GET /api/v1/ingest/events/6b13d7775bd0e3b0eb8b0de5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51104 - "GET /api/v1/ingest/events/6b13d7775bd0e3b0eb8b0de5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51104 - "GET /api/v1/ingest/events/6b13d7775bd0e3b0eb8b0de5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51104 - "GET /api/v1/ingest/events/6b13d7775bd0e3b0eb8b0de5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51104 - "GET /api/v1/ingest/events/6b13d7775bd0e3b0eb8b0de6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51104 - "GET /api/v1/ingest/events/6b13d7775bd0e3b0eb8b0de6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51104 - "GET /api/v1/ingest/events/6b13d7775bd0e3b0eb8b0de6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51104 - "GET /api/v1/projects/t09-check-dddb121797444f34be2e422e47f30a33/dependencies/graph HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51104 - "POST /api/v1/ingest/simulate HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51104 - "GET /api/v1/ingest/events/6b13d7825bd0e3b0eb8b0dec HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51104 - "GET /api/v1/ingest/events/6b13d7825bd0e3b0eb8b0dec HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51104 - "GET /api/v1/ingest/events/6b13d7825bd0e3b0eb8b0dec HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51104 - "GET /api/v1/ingest/events/6b13d7825bd0e3b0eb8b0dec HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51104 - "GET /api/v1/ingest/events/6b13d7825bd0e3b0eb8b0ded HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51104 - "GET /api/v1/ingest/events/6b13d7825bd0e3b0eb8b0ded HTTP/1.1" 200 OK
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [59507]
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m unittest discover -s tests -p 'test_crossing.py' -v
+test_aligned_requires_code_and_a_matching_agreement_in_mixed_analysis (test_crossing.ForensicTests.test_aligned_requires_code_and_a_matching_agreement_in_mixed_analysis) ... ok
+test_cascade_targets_consumer_and_duplicate_work_requires_distinct_authors (test_crossing.ForensicTests.test_cascade_targets_consumer_and_duplicate_work_requires_distinct_authors) ... ok
+test_distinct_commits_anchor_the_same_conflict_and_filter_weak_or_unknown_findings (test_crossing.ForensicTests.test_distinct_commits_anchor_the_same_conflict_and_filter_weak_or_unknown_findings) ... ok
+test_replacement_does_not_supersede_a_different_explicit_field (test_crossing.ForensicTests.test_replacement_does_not_supersede_a_different_explicit_field) ... ok
+test_replacement_review_receives_only_prior_agreements_from_the_same_module (test_crossing.ForensicTests.test_replacement_review_receives_only_prior_agreements_from_the_same_module) ... ok
+test_retrieval_uses_first_stage_and_includes_reverse_neighbors (test_crossing.ForensicTests.test_retrieval_uses_first_stage_and_includes_reverse_neighbors) ... ok
+test_same_module_drift_matches_the_public_field_and_preserves_the_agreement_reference (test_crossing.ForensicTests.test_same_module_drift_matches_the_public_field_and_preserves_the_agreement_reference) ... ok
+test_supersession_requires_agreements_of_the_same_module (test_crossing.ForensicTests.test_supersession_requires_agreements_of_the_same_module) ... ok
+test_active_impact_uses_event_guard_for_count_and_evidence (test_crossing.ImpactPersistenceTests.test_active_impact_uses_event_guard_for_count_and_evidence) ... ok
+test_code_only_judge_can_report_duplicate_but_schema_rejects_alignment (test_crossing.ImpactPersistenceTests.test_code_only_judge_can_report_duplicate_but_schema_rejects_alignment) ... ok
+test_judge_resolves_short_references_to_supplied_atoms (test_crossing.ImpactPersistenceTests.test_judge_resolves_short_references_to_supplied_atoms) ... ok
+test_replacement_judge_keeps_revocation_context_and_returns_supersession (test_crossing.ImpactPersistenceTests.test_replacement_judge_keeps_revocation_context_and_returns_supersession) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.007s
+
+OK
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ENABLE_DEMO_AUTH=true ENABLE_API_DOCS=true ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+INFO:     Started server process [59940]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:48272 - "GET /api/v1/system/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "POST /api/v1/ingest/simulate HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:48272 - "POST /api/v1/ingest/simulate HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:48272 - "POST /api/v1/ingest/simulate HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:48272 - "GET /api/v1/ingest/events/6b13d84056213b3466c0f2bf HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/ingest/events/6b13d84056213b3466c0f2bf HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/ingest/events/6b13d84056213b3466c0f2bf HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/ingest/events/6b13d84056213b3466c0f2bf HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/ingest/events/6b13d84056213b3466c0f2c0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/ingest/events/6b13d84056213b3466c0f2c0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/ingest/events/6b13d84056213b3466c0f2c0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/projects/t09-check-6c2bbe8cd6f64c969b1ba1a7d46d6997/dependencies/graph HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "POST /api/v1/ingest/simulate HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:48272 - "GET /api/v1/ingest/events/6b13d84b56213b3466c0f2c6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/ingest/events/6b13d84b56213b3466c0f2c6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/ingest/events/6b13d84b56213b3466c0f2c6 HTTP/1.1" 200 OK
+Extracción del evento 6b13d84b56213b3466c0f2c7 falló con GITHUB_NO_GROUNDED_ATOMS.
+INFO:     127.0.0.1:48272 - "GET /api/v1/ingest/events/6b13d84b56213b3466c0f2c6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/ingest/events/6b13d84b56213b3466c0f2c7 HTTP/1.1" 200 OK
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [59940]
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m unittest discover -s tests -p 'test_extraction.py' -v
+test_only_the_winning_claim_invokes_the_extractor (test_extraction.ExtractionClaimTests.test_only_the_winning_claim_invokes_the_extractor) ... ok
+test_github_technical_atom_must_match_the_patch_and_module (test_extraction.ExtractionTests.test_github_technical_atom_must_match_the_patch_and_module) ... ok
+test_owner_absence_and_clarity_use_only_grounded_evidence (test_extraction.ExtractionTests.test_owner_absence_and_clarity_use_only_grounded_evidence) ... ok
+test_exact_quote_does_not_trigger_recovery (test_extraction.GitHubGroundingTests.test_exact_quote_does_not_trigger_recovery) ... ok
+test_quote_without_diff_markers_recovers_exact_lines_from_auth_patch (test_extraction.GitHubGroundingTests.test_quote_without_diff_markers_recovers_exact_lines_from_auth_patch) ... ok
+test_retry_rejects_unknown_files_invalid_ranges_and_wrong_module (test_extraction.GitHubGroundingTests.test_retry_rejects_unknown_files_invalid_ranges_and_wrong_module) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.008s
+
+OK
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ENABLE_DEMO_AUTH=true ENABLE_API_DOCS=true ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+INFO:     Started server process [60521]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:35456 - "GET /api/v1/system/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "POST /api/v1/ingest/simulate HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:35456 - "POST /api/v1/ingest/simulate HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:35456 - "POST /api/v1/ingest/simulate HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d94e5ceb61df6fab65d3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d94e5ceb61df6fab65d3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d94e5ceb61df6fab65d3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d94e5ceb61df6fab65d3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d94e5ceb61df6fab65d4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d94e5ceb61df6fab65d4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d94e5ceb61df6fab65d4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/projects/t09-check-084ae5d0df484fc09dc5661627afe334/dependencies/graph HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "POST /api/v1/ingest/simulate HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d95a5ceb61df6fab65da HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d95a5ceb61df6fab65da HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d95a5ceb61df6fab65da HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d95a5ceb61df6fab65da HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d95a5ceb61df6fab65db HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d95a5ceb61df6fab65db HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d95a5ceb61df6fab65db HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d95a5ceb61df6fab65db HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d95a5ceb61df6fab65db HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d95a5ceb61df6fab65db HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d95a5ceb61df6fab65db HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d95a5ceb61df6fab65db HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "POST /api/v1/ingest/simulate HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "GET /api/v1/ingest/events/6b13d9795ceb61df6fab65e4 HTTP/1.1" 200 OK
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [60521]
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ 
+
+
+
+
+
+
+//2
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ollama pull qwen2.5:7b
+pulling manifest 
+pulling 2bada8a74506: 100% ▕██████████████████▏ 4.7 GB                         
+pulling 66b9ea09bd5b: 100% ▕██████████████████▏   68 B                         
+pulling eb4402837c78: 100% ▕██████████████████▏ 1.5 KB                         
+pulling 832dd9e00a68: 100% ▕██████████████████▏  11 KB                         
+pulling 2f15b3218f05: 100% ▕██████████████████▏  487 B                         
+verifying sha256 digest 
+writing manifest 
+success 
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ollama pull bge-m3
+pulling manifest 
+pulling daec91ffb5dd: 100% ▕██████████████████▏ 1.2 GB                         
+pulling 0c4c9c2a325f: 100% ▕██████████████████▏  337 B                         
+verifying sha256 digest 
+writing manifest 
+success 
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m scripts.verify_t04 --check-api
+
+^CTraceback (most recent call last):
+  File "/usr/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend/scripts/verify_t04.py", line 65, in verify
+    await verify_providers(settings)
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend/scripts/verify_t04.py", line 27, in verify_providers
+    await llm.generate_json(
+    ...<4 lines>...
+    )
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend/app/services/ai.py", line 110, in generate_json
+    completion = await request_provider(
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend/app/services/ai.py", line 64, in request_provider
+    response = await client.request(method, path, json=payload, **options)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/.venv/lib/python3.13/site-packages/httpx/_client.py", line 1540, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/.venv/lib/python3.13/site-packages/httpx/_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/.venv/lib/python3.13/site-packages/httpx/_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/.venv/lib/python3.13/site-packages/httpx/_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/.venv/lib/python3.13/site-packages/httpx/_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/.venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/.venv/lib/python3.13/site-packages/httpcore/_async/connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/.venv/lib/python3.13/site-packages/httpcore/_async/connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        pool_request.request
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/.venv/lib/python3.13/site-packages/httpcore/_async/connection.py", line 103, in handle_async_request
+    return await self._connection.handle_async_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/.venv/lib/python3.13/site-packages/httpcore/_async/http11.py", line 136, in handle_async_request
+    raise exc
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/.venv/lib/python3.13/site-packages/httpcore/_async/http11.py", line 106, in handle_async_request
+    ) = await self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/.venv/lib/python3.13/site-packages/httpcore/_async/http11.py", line 177, in _receive_response_headers
+    event = await self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/.venv/lib/python3.13/site-packages/httpcore/_async/http11.py", line 217, in _receive_event
+    data = await self._network_stream.read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.READ_NUM_BYTES, timeout=timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/.venv/lib/python3.13/site-packages/httpcore/_backends/anyio.py", line 35, in read
+    return await self._stream.receive(max_bytes=max_bytes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 1431, in receive
+    await self._protocol.read_event.wait()
+  File "/usr/lib/python3.13/asyncio/locks.py", line 213, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend/scripts/verify_t04.py", line 89, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/omar/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend/scripts/verify_t04.py", line 75, in main
+    asyncio.run(verify(args.check_api))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 123, in run
+    raise KeyboardInterrupt()
+KeyboardInterrupt
+
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m scripts.verify_t04 --check-api
+OK Respuesta JSON validada para extractor (qwen2.5:7b)
+OK Respuesta JSON validada para judge (qwen2.5:7b)
+OK Embedding de 1024 dimensiones (bge-m3)
+T-04 pendiente: El endpoint ai-status debe responder 401 sin JWT.
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ curl -i http://127.0.0.1:8000/api/v1/system/ai-statusC
+HTTP/1.1 404 Not Found
+date: Sat, 05 Dec 2026 07:43:34 GMT
+server: uvicorn
+content-length: 22
+content-type: application/json
+vary: Origin
+
+{"detail":"Not Found"}omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ curl -i http://127.0.0.1:8000/api/v1/system/ai-status+
+HTTP/1.1 404 Not Found
+date: Sat, 05 Dec 2026 07:44:52 GMT
+server: uvicorn
+content-length: 22
+content-type: application/json
+vary: Origin
+
+{"detail":"Not Found"}omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ curl -i http://127.0.0.1:8000/api/v1/system/ai-statusç
+HTTP/1.1 404 Not Found
+date: Sat, 05 Dec 2026 07:44:56 GMT
+server: uvicorn
+content-length: 22
+content-type: application/json
+vary: Origin
+
+{"detail":"Not Found"}omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ curl -i http://127.0.0.1:8000/api/v1/system/ai-status
+HTTP/1.1 401 Unauthorized
+date: Sat, 05 Dec 2026 07:44:59 GMT
+server: uvicorn
+www-authenticate: Bearer
+content-length: 40
+content-type: application/json
+vary: Origin
+
+{"detail":"Se requiere un JWT válido."}omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m scripts.verify_t04 --../.venv/bin/python -m scripts.verify_t04 --check-api
+OK Respuesta JSON validada para extractor (qwen2.5:7b)
+OK Respuesta JSON validada para judge (qwen2.5:7b)
+OK Embedding de 1024 dimensiones (bge-m3)
+OK ai-status devuelve 401 sin JWT y 200 con una sesión válida
+Verificación de T-04 completada para la configuración actual.
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ cd "$HOME/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend"
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m unittest discover -s tests -p 'test_ai_gateway.py' -v
+test_embedding_validates_dimensions (test_ai_gateway.GatewayTests.test_embedding_validates_dimensions) ... ok
+test_lists_models_and_detects_unavailable_role (test_ai_gateway.GatewayTests.test_lists_models_and_detects_unavailable_role) ... ok
+test_provider_errors_do_not_expose_response_body (test_ai_gateway.GatewayTests.test_provider_errors_do_not_expose_response_body) ... ok
+test_retries_a_response_that_fails_pydantic (test_ai_gateway.GatewayTests.test_retries_a_response_that_fails_pydantic) ... ok
+test_stops_after_the_schema_retry_limit (test_ai_gateway.GatewayTests.test_stops_after_the_schema_retry_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.036s
+
+OK
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m scripts.verify_t04 --check-api
+OK Respuesta JSON validada para extractor (openai/gpt-oss-20b)
+OK Respuesta JSON validada para judge (openai/gpt-oss-20b)
+OK Embedding de 1024 dimensiones (jina-embeddings-v3)
+OK ai-status devuelve 401 sin JWT y 200 con una sesión válida
+Verificación de T-04 completada para la configuración actual.
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ cd "$HOME/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend"
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m unittest discover -s tests -p 'test_preprocessing.py' -v
+test_filters_known_noise_and_retains_technical_files (test_preprocessing.PreprocessingTests.test_filters_known_noise_and_retains_technical_files) ... ok
+test_members_resolve_by_alias_email_and_github_handle (test_preprocessing.PreprocessingTests.test_members_resolve_by_alias_email_and_github_handle) ... ok
+test_patch_retains_the_first_150_lines_verbatim (test_preprocessing.PreprocessingTests.test_patch_retains_the_first_150_lines_verbatim) ... ok
+test_path_matching_uses_a_directory_boundary (test_preprocessing.PreprocessingTests.test_path_matching_uses_a_directory_boundary) ... ok
+test_renaming_a_technical_file_to_documentation_retains_the_change (test_preprocessing.PreprocessingTests.test_renaming_a_technical_file_to_documentation_retains_the_change) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m scripts.verify_t05
+OK README.md + pubspec.lock → IGNORED_NOISE en 0.044 ms de prefiltro
+OK Reenvío concurrente conserva el mismo ID (6b13c593dcccddbc9f0d77d6)
+OK Atlas conserva un registro por clave. Identidades, módulo y truncado verificados.
+Eventos de prueba en Atlas con prefijo t05-check-1f596d9770a6443e9f46a5494f0e1208
+Tiempo total máximo de aceptación HTTP: 649.1 ms (incluye acceso a Atlas)
+T-05 pendiente: La verificación funcional pasó, pero el tiempo de aceptación superó el objetivo de 300 ms.
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m unittest discover -s tests -p 'test_ingest_persistence.py' -v
+test_accept_uses_one_upsert_that_leaves_the_unique_key_intact (test_ingest_persistence.IngestPersistenceTests.test_accept_uses_one_upsert_that_leaves_the_unique_key_intact) ... ok
+test_positive_project_cache_expires (test_ingest_persistence.IngestPersistenceTests.test_positive_project_cache_expires) ... ok
+test_replay_returns_the_existing_id_and_state (test_ingest_persistence.IngestPersistenceTests.test_replay_returns_the_existing_id_and_state) ... ok
+test_unknown_project_is_rejected_without_a_write (test_ingest_persistence.IngestPersistenceTests.test_unknown_project_is_rejected_without_a_write) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.008s
+
+OK
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m scripts.verify_t05
+POST github IGNORED_NOISE (nuevo): 120.8 ms [project;dur=0.004, atlas_write;dur=117.634]
+POST github IGNORED_NOISE (reenvío): 128.4 ms [project;dur=0.001, atlas_write;dur=124.940]
+OK README.md + pubspec.lock → IGNORED_NOISE en 0.033 ms de prefiltro
+OK Reenvío concurrente conserva el mismo ID (6b13c6b72f3261ec0df2193d)
+POST conversations QUEUED (nuevo): 106.0 ms [project;dur=0.003, atlas_write;dur=103.307]
+POST github QUEUED (nuevo): 107.2 ms [project;dur=0.001, atlas_write;dur=104.767]
+OK Atlas conserva un registro por clave. Identidades, módulo y truncado verificados.
+Eventos de prueba en Atlas con prefijo t05-check-21b53d9a32f14957b30534f19e3ca842
+Tiempo total máximo de aceptación HTTP: 128.4 ms (incluye acceso a Atlas)
+T-05 validada.
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ cd "$HOME/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend"
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m unittest discover -s tests -p 'test_extraction.py' -v
+test_only_the_winning_claim_invokes_the_extractor (test_extraction.ExtractionClaimTests.test_only_the_winning_claim_invokes_the_extractor) ... ok
+test_github_technical_atom_must_match_the_patch_and_module (test_extraction.ExtractionTests.test_github_technical_atom_must_match_the_patch_and_module) ... ok
+test_owner_absence_and_clarity_use_only_grounded_evidence (test_extraction.ExtractionTests.test_owner_absence_and_clarity_use_only_grounded_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.027s
+
+OK
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m scripts.verify_t06
+Conversación aceptada: 6b13c90d470d490c1b3b6413
+Cambio GitHub aceptado: 6b13c910470d490c1b3b6416
+OK Auditoría en Atlas: claridad 80/100 y Sofía ausente en mobile-checkout
+OK GOVERNANCE_GAP abierto y reenvío sin duplicados
+OK Átomos conversacionales y de código con evidencia literal y vectores de 1024 dimensiones
+Prefijo de los eventos de prueba: t06-check-b0478819869e400db3b80be7c36546a0
+T-06 validada.
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ cd "$HOME/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend"
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m unittest discover -s tests -p 'test_crossing.py' -v
+test_cascade_targets_consumer_and_duplicate_work_requires_distinct_authors (test_crossing.ForensicTests.test_cascade_targets_consumer_and_duplicate_work_requires_distinct_authors) ... ok
+test_distinct_commits_anchor_the_same_conflict_and_filter_weak_or_false_evidence (test_crossing.ForensicTests.test_distinct_commits_anchor_the_same_conflict_and_filter_weak_or_false_evidence) ... ok
+test_retrieval_uses_first_stage_and_includes_reverse_neighbors (test_crossing.ForensicTests.test_retrieval_uses_first_stage_and_includes_reverse_neighbors) ... ok
+test_supersession_requires_agreements_of_the_same_module (test_crossing.ForensicTests.test_supersession_requires_agreements_of_the_same_module) ... ok
+test_active_impact_uses_event_guard_for_count_and_evidence (test_crossing.ImpactPersistenceTests.test_active_impact_uses_event_guard_for_count_and_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m scripts.verify_t07
+Acuerdo inicial: 6b13cb788b250a8eda8154fb
+Primer commit contradictorio: 6b13cb7f8b250a8eda8154fe
+T-07 pendiente: Evento 6b13cb7f8b250a8eda8154fe: FAILED (CROSS_JUDGE_ERROR).
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m unittest discover -s tests -p 'test_ai_gateway.py' -v
+test_embedding_validates_dimensions (test_ai_gateway.GatewayTests.test_embedding_validates_dimensions) ... ok
+test_groq_judge_requests_strict_schema_and_can_fall_back (test_ai_gateway.GatewayTests.test_groq_judge_requests_strict_schema_and_can_fall_back) ... ok
+test_lists_models_and_detects_unavailable_role (test_ai_gateway.GatewayTests.test_lists_models_and_detects_unavailable_role) ... ok
+test_llm_retries_provider_rejection_of_generated_json (test_ai_gateway.GatewayTests.test_llm_retries_provider_rejection_of_generated_json) ... ok
+test_llm_retries_rate_limit_using_retry_after (test_ai_gateway.GatewayTests.test_llm_retries_rate_limit_using_retry_after) ... ok
+test_provider_errors_do_not_expose_response_body (test_ai_gateway.GatewayTests.test_provider_errors_do_not_expose_response_body) ... ok
+test_retries_a_response_that_fails_pydantic (test_ai_gateway.GatewayTests.test_retries_a_response_that_fails_pydantic) ... ok
+test_stops_after_the_schema_retry_limit (test_ai_gateway.GatewayTests.test_stops_after_the_schema_retry_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.015s
+
+OK
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m scripts.verify_t07 --timeout 240
+Acuerdo inicial: 6b13ccd60646454bb7a9f646
+Primer commit contradictorio: 6b13ccdb0646454bb7a9f649
+T-07 pendiente: El primer commit debe abrir un SPEC_CODE_DRIFT con una ocurrencia.
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m unittest discover -s tests -p 'test_extraction.py' -v
+test_only_the_winning_claim_invokes_the_extractor (test_extraction.ExtractionClaimTests.test_only_the_winning_claim_invokes_the_extractor) ... ok
+test_github_technical_atom_must_match_the_patch_and_module (test_extraction.ExtractionTests.test_github_technical_atom_must_match_the_patch_and_module) ... ok
+test_owner_absence_and_clarity_use_only_grounded_evidence (test_extraction.ExtractionTests.test_owner_absence_and_clarity_use_only_grounded_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+OK
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m unittest discover -s tests -p 'test_crossing.py' -v
+test_cascade_targets_consumer_and_duplicate_work_requires_distinct_authors (test_crossing.ForensicTests.test_cascade_targets_consumer_and_duplicate_work_requires_distinct_authors) ... ok
+test_distinct_commits_anchor_the_same_conflict_and_filter_weak_or_unknown_findings (test_crossing.ForensicTests.test_distinct_commits_anchor_the_same_conflict_and_filter_weak_or_unknown_findings) ... ok
+test_retrieval_uses_first_stage_and_includes_reverse_neighbors (test_crossing.ForensicTests.test_retrieval_uses_first_stage_and_includes_reverse_neighbors) ... ok
+test_supersession_requires_agreements_of_the_same_module (test_crossing.ForensicTests.test_supersession_requires_agreements_of_the_same_module) ... ok
+test_active_impact_uses_event_guard_for_count_and_evidence (test_crossing.ImpactPersistenceTests.test_active_impact_uses_event_guard_for_count_and_evidence) ... ok
+test_judge_resolves_short_references_to_supplied_atoms (test_crossing.ImpactPersistenceTests.test_judge_resolves_short_references_to_supplied_atoms) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+OK
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m scripts.verify_t07 --timeout 240
+Acuerdo inicial: 6b13ce513737554353781100
+Primer commit contradictorio: 6b13ce563737554353781103
+Segundo commit contradictorio: 6b13ce5c3737554353781106
+OK Una sola alerta 3b97e07cf30c29d0271f6e2533b47af33278e5364b87943118b5f4b583b97aac con occurrence_count=2 y dos citas verificables
+Acuerdo que reemplaza la regla anterior: 6b13ce70373755435378110a
+Diagnóstico 6b13ce70373755435378110a: {"state": "COMPLETED", "cross_diagnostics": {"candidate_pairs": 8, "agreement_event_ids": ["6b13cb788b250a8eda8154fb", "6b13ccd60646454bb7a9f646", "6b13ce513737554353781100"], "returned_verdicts": {"SPEC_CODE_DRIFT": 1}, "discarded": {"INVALID_IMPACT_PAIR": 1}, "impact_proposals": 0}, "judge_verdict_counts": {}, "atoms": [{"atom_kind": "DECISION", "lifecycle_status": "ACTIVE", "origin_domain": "CONVERSATION", "primary_module_id": "payments-api"}], "impacts": []}
+T-07 pendiente: El acuerdo anterior debe quedar SUPERSEDED.
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m unittest discover -s tests -p 'test_crossing.py' -v
+test_cascade_targets_consumer_and_duplicate_work_requires_distinct_authors (test_crossing.ForensicTests.test_cascade_targets_consumer_and_duplicate_work_requires_distinct_authors) ... ok
+test_distinct_commits_anchor_the_same_conflict_and_filter_weak_or_unknown_findings (test_crossing.ForensicTests.test_distinct_commits_anchor_the_same_conflict_and_filter_weak_or_unknown_findings) ... ok
+test_replacement_review_receives_only_prior_agreements_from_the_same_module (test_crossing.ForensicTests.test_replacement_review_receives_only_prior_agreements_from_the_same_module) ... ok
+test_retrieval_uses_first_stage_and_includes_reverse_neighbors (test_crossing.ForensicTests.test_retrieval_uses_first_stage_and_includes_reverse_neighbors) ... ok
+test_supersession_requires_agreements_of_the_same_module (test_crossing.ForensicTests.test_supersession_requires_agreements_of_the_same_module) ... ok
+test_active_impact_uses_event_guard_for_count_and_evidence (test_crossing.ImpactPersistenceTests.test_active_impact_uses_event_guard_for_count_and_evidence) ... ok
+test_judge_resolves_short_references_to_supplied_atoms (test_crossing.ImpactPersistenceTests.test_judge_resolves_short_references_to_supplied_atoms) ... ok
+test_replacement_judge_keeps_revocation_context_and_returns_supersession (test_crossing.ImpactPersistenceTests.test_replacement_judge_keeps_revocation_context_and_returns_supersession) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.006s
+
+OK
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m scripts.verify_t07 --timeout 240
+Acuerdo inicial: 6b13d00c4c69d21435b2dd13
+Primer commit contradictorio: 6b13d0154c69d21435b2dd16
+Diagnóstico 6b13d0154c69d21435b2dd16: {"state": "COMPLETED", "cross_diagnostics": {"candidate_pairs": 8, "replacement_candidate_pairs": 0, "agreement_event_ids": ["6b13ce513737554353781100", "6b13ce70373755435378110a", "6b13d00c4c69d21435b2dd13"], "returned_verdicts": {"SPEC_CODE_DRIFT": 2}, "discarded": {}, "impact_proposals": 1}, "judge_verdict_counts": {"SPEC_CODE_DRIFT": 2}, "atoms": [{"atom_kind": "TECHNICAL_CHANGE", "lifecycle_status": "ACTIVE", "origin_domain": "CODE", "primary_module_id": "payments-api"}], "impacts": [{"affected_side": {"ref_id": "t07-check-10af14ebceff-commit-2"}, "impact_category": "SPEC_CODE_DRIFT", "target_module_id": "payments-api"}]}
+T-07 pendiente: El primer commit debe abrir un SPEC_CODE_DRIFT con una ocurrencia.
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ cd "$HOME/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend"^C
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ^C
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ^C
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m unittest discover -s tests -p 'test_crossing.py' -v
+test_cascade_targets_consumer_and_duplicate_work_requires_distinct_authors (test_crossing.ForensicTests.test_cascade_targets_consumer_and_duplicate_work_requires_distinct_authors) ... ok
+test_distinct_commits_anchor_the_same_conflict_and_filter_weak_or_unknown_findings (test_crossing.ForensicTests.test_distinct_commits_anchor_the_same_conflict_and_filter_weak_or_unknown_findings) ... ok
+test_replacement_does_not_supersede_a_different_explicit_field (test_crossing.ForensicTests.test_replacement_does_not_supersede_a_different_explicit_field) ... ok
+test_replacement_review_receives_only_prior_agreements_from_the_same_module (test_crossing.ForensicTests.test_replacement_review_receives_only_prior_agreements_from_the_same_module) ... ok
+test_retrieval_uses_first_stage_and_includes_reverse_neighbors (test_crossing.ForensicTests.test_retrieval_uses_first_stage_and_includes_reverse_neighbors) ... ok
+test_same_module_drift_matches_the_public_field_and_preserves_the_agreement_reference (test_crossing.ForensicTests.test_same_module_drift_matches_the_public_field_and_preserves_the_agreement_reference) ... ok
+test_supersession_requires_agreements_of_the_same_module (test_crossing.ForensicTests.test_supersession_requires_agreements_of_the_same_module) ... ok
+test_active_impact_uses_event_guard_for_count_and_evidence (test_crossing.ImpactPersistenceTests.test_active_impact_uses_event_guard_for_count_and_evidence) ... ok
+test_judge_resolves_short_references_to_supplied_atoms (test_crossing.ImpactPersistenceTests.test_judge_resolves_short_references_to_supplied_atoms) ... ok
+test_replacement_judge_keeps_revocation_context_and_returns_supersession (test_crossing.ImpactPersistenceTests.test_replacement_judge_keeps_revocation_context_and_returns_supersession) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.006s
+
+OK
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m scripts.verify_t07 --timeout 240
+Acuerdo inicial: 6b13d19e44a8a0f259c4830f
+Primer commit contradictorio: 6b13d1a644a8a0f259c48312
+Segundo commit contradictorio: 6b13d1ae44a8a0f259c48315
+OK Una sola alerta e3471ba483ae40beeea4fa567558315cc534194ffe968fe5b54fc1fa6e1fa5db con occurrence_count=2 y dos citas verificables
+Acuerdo que reemplaza la regla anterior: 6b13d1b544a8a0f259c48319
+OK Acuerdo anterior SUPERSEDED y reemplazo ACTIVE
+Prefijo de los eventos de prueba: t07-check-da6ead044496
+T-07 validada.
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m scripts.verify_t08
+Proyecto de prueba en Atlas: t08-check-b2f58bba31c3428bb09715e4ffad8ba4
+OK JWT, auditoría con impactos, filtros, evidencia y nodo rojo
+OK Bandejas y marcado de lectura aislados por destinatario
+OK Cierre auditado, bandeja activa actualizada y nodo verde
+OK Atlas reutiliza la firma tras el cierre, rechaza duplicados activos y descarta evidencia antigua
+OK Solo el Tech Lead edita la topología
+T-08 validada.
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m scripts.verify_t09 --timeout 240
+Proyecto de prueba en Atlas: t09-check-dddb121797444f34be2e422e47f30a33
+DRIFT_AND_BLINDSPOT · 6b13d7775bd0e3b0eb8b0de4 · HTTP 202 en 207.4 ms
+  6b13d7775bd0e3b0eb8b0de5 COMPLETED · preprocess_ms=0.0, extract_ms=2360.7, cross_ms=516.3
+  6b13d7775bd0e3b0eb8b0de6 COMPLETED · preprocess_ms=0.0, extract_ms=1717.8, cross_ms=1202.7, noise_filter_ms=0.0
+OK DRIFT_AND_BLINDSPOT · veredictos y evidencias confirmados en Atlas
+DUPLICATE_SILENT_WIP · 6b13d7825bd0e3b0eb8b0deb · HTTP 202 en 217.5 ms
+  6b13d7825bd0e3b0eb8b0dec COMPLETED · preprocess_ms=0.0, extract_ms=2119.1, cross_ms=611.8, noise_filter_ms=0.0
+  6b13d7825bd0e3b0eb8b0ded COMPLETED · preprocess_ms=0.0, extract_ms=1786.1, cross_ms=1103.2, noise_filter_ms=0.0
+Diagnóstico 6b13d7825bd0e3b0eb8b0dec: {"state": "COMPLETED", "cross_diagnostics": {"candidate_pairs": 0, "replacement_candidate_pairs": 0, "agreement_event_ids": [], "returned_verdicts": {}, "discarded": {}, "impact_proposals": 0}, "judge_verdict_counts": {}, "atoms": [{"atom_kind": "TECHNICAL_CHANGE", "lifecycle_status": "ACTIVE", "origin_domain": "CODE", "primary_module_id": "payments-api"}], "impacts": []}
+Diagnóstico 6b13d7825bd0e3b0eb8b0ded: {"state": "COMPLETED", "cross_diagnostics": {"candidate_pairs": 1, "replacement_candidate_pairs": 0, "agreement_event_ids": [], "returned_verdicts": {"ALIGNED_NO_ISSUE": 1}, "discarded": {}, "impact_proposals": 0}, "judge_verdict_counts": {"ALIGNED_NO_ISSUE": 1}, "atoms": [{"atom_kind": "TECHNICAL_CHANGE", "lifecycle_status": "ACTIVE", "origin_domain": "CODE", "primary_module_id": "auth-service"}], "impacts": []}
+T-09 pendiente: DUPLICATE_SILENT_WIP debe producir {'DUPLICATE_WORK': 1}.
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m scripts.verify_t09 --timeout 240
+Proyecto de prueba en Atlas: t09-check-6c2bbe8cd6f64c969b1ba1a7d46d6997
+DRIFT_AND_BLINDSPOT · 6b13d84056213b3466c0f2be · HTTP 202 en 197.5 ms
+  6b13d84056213b3466c0f2bf COMPLETED · preprocess_ms=0.0, extract_ms=2260.7, cross_ms=490.2
+  6b13d84056213b3466c0f2c0 COMPLETED · preprocess_ms=0.0, extract_ms=1763.5, cross_ms=1128.3, noise_filter_ms=0.0
+OK DRIFT_AND_BLINDSPOT · veredictos y evidencias confirmados en Atlas
+DUPLICATE_SILENT_WIP · 6b13d84b56213b3466c0f2c5 · HTTP 202 en 198.8 ms
+  6b13d84b56213b3466c0f2c6 COMPLETED · preprocess_ms=0.0, extract_ms=2383.8, cross_ms=585.4, noise_filter_ms=0.0
+Diagnóstico 6b13d84b56213b3466c0f2c6: {"state": "COMPLETED", "cross_diagnostics": {"candidate_pairs": 0, "replacement_candidate_pairs": 0, "agreement_event_ids": [], "returned_verdicts": {}, "discarded": {}, "impact_proposals": 0}, "judge_verdict_counts": {}, "atoms": [{"atom_kind": "TECHNICAL_CHANGE", "lifecycle_status": "ACTIVE", "origin_domain": "CODE", "primary_module_id": "payments-api"}], "impacts": []}
+Diagnóstico 6b13d84b56213b3466c0f2c7: {"state": "FAILED", "error_code": "GITHUB_NO_GROUNDED_ATOMS", "atoms": [], "impacts": []}
+T-09 pendiente: Evento 6b13d84b56213b3466c0f2c7: FAILED (GITHUB_NO_GROUNDED_ATOMS).
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ ../.venv/bin/python -m scripts.verify_t09 --timeout 240
+Proyecto de prueba en Atlas: t09-check-084ae5d0df484fc09dc5661627afe334
+DRIFT_AND_BLINDSPOT · 6b13d94e5ceb61df6fab65d2 · HTTP 202 en 198.6 ms
+  6b13d94e5ceb61df6fab65d3 COMPLETED · preprocess_ms=0.0, extract_ms=2354.1, cross_ms=492.1
+  6b13d94e5ceb61df6fab65d4 COMPLETED · preprocess_ms=0.0, extract_ms=1561.4, cross_ms=1248.7, noise_filter_ms=0.0
+OK DRIFT_AND_BLINDSPOT · veredictos y evidencias confirmados en Atlas
+DUPLICATE_SILENT_WIP · 6b13d95a5ceb61df6fab65d9 · HTTP 202 en 199.3 ms
+  6b13d95a5ceb61df6fab65da COMPLETED · preprocess_ms=0.0, extract_ms=2499.0, cross_ms=588.9, noise_filter_ms=0.0
+  6b13d95a5ceb61df6fab65db COMPLETED · preprocess_ms=0.0, extract_ms=9227.7, cross_ms=12893.7, noise_filter_ms=0.0
+OK DUPLICATE_SILENT_WIP · veredictos y evidencias confirmados en Atlas
+DEDUP_AND_EVOLUTION · 6b13d9795ceb61df6fab65e0 · HTTP 202 en 198.7 ms
+  6b13d9795ceb61df6fab65e1 COMPLETED · preprocess_ms=0.0, extract_ms=1574.5, cross_ms=489.6
+  6b13d9795ceb61df6fab65e2 COMPLETED · preprocess_ms=0.0, extract_ms=1846.7, cross_ms=11365.7, noise_filter_ms=0.0
+  6b13d9795ceb61df6fab65e3 COMPLETED · preprocess_ms=0.0, extract_ms=4924.8, cross_ms=16798.4, noise_filter_ms=0.0
+  6b13d9795ceb61df6fab65e4 COMPLETED · preprocess_ms=0.0, extract_ms=10124.9, cross_ms=55838.1
+OK DEDUP_AND_EVOLUTION · veredictos y evidencias confirmados en Atlas
+OK reset_before conserva la topología y los datos ajenos al simulador
+T-09 validada.
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ 
+
+//3
+omar@omar:~/Escritorio/Proyectos/SyncPulseAI Reto Tecnico/backend$ cd 
+omar@omar:~$ cd Descargas/
+omar@omar:~/Descargas$ ../.venv/bin/python -m unittest discover -s tests -p 'test_ai_gateway.py' -v^C
+omar@omar:~/Descargas$ ^C
+omar@omar:~/Descargas$ curl -fsSL https://ollama.com/install.sh | sh
+C
+>>> Installing ollama to /usr/local
+[sudo] contraseña para omar: 
+>>> Downloading ollama-linux-amd64.tar.zst
+######################################################################## 100.0%
+>>> Creating ollama user...
+>>> Adding ollama user to render group...
+>>> Adding ollama user to video group...
+>>> Adding current user to ollama group...
+>>> Creating ollama systemd service...
+>>> Enabling and starting ollama service...
+Created symlink '/etc/systemd/system/default.target.wants/ollama.service' → '/etc/systemd/system/ollama.service'.
+>>> Installing NVIDIA repository...
+>>> Enabling contrib sources...
+>>> Installing CUDA driver...
+Seleccionando el paquete cuda-keyring previamente no seleccionado.
+(Leyendo la base de datos ... 157651 ficheros o directorios instalados actualmente.)
+Preparando para desempaquetar .../cuda-keyring.deb ...
+Desempaquetando cuda-keyring (1.1-1) ...
+Configurando cuda-keyring (1.1-1) ...
+Obj:1 http://security.debian.org/debian-security trixie-security InRelease
+Obj:2 http://deb.debian.org/debian trixie InRelease                            
+Obj:3 http://deb.debian.org/debian trixie-updates InRelease                    
+Obj:4 https://brave-browser-apt-release.s3.brave.com stable InRelease          
+Des:5 http://security.debian.org/debian-security trixie-security/contrib Sources [1.572 B]
+Des:6 http://security.debian.org/debian-security trixie-security/contrib amd64 Packages [3.152 B]
+Des:7 http://deb.debian.org/debian trixie/contrib Sources [52,4 kB]            
+Des:8 http://security.debian.org/debian-security trixie-security/contrib Translation-en [2.564 B]
+Des:9 http://deb.debian.org/debian trixie/contrib amd64 Packages [53,9 kB]     
+Des:10 http://deb.debian.org/debian trixie/contrib Translation-en [49,6 kB]    
+Des:11 http://deb.debian.org/debian trixie/contrib amd64 Components [41,5 kB]  
+Des:12 http://deb.debian.org/debian trixie/contrib Icons (48x48) [60,1 kB]     
+Des:13 http://deb.debian.org/debian trixie/contrib Icons (64x64) [132 kB]      
+Des:14 https://persistent.oaistatic.com/codex-app-prod/linux/deb stable InRelease [2.797 B]
+Des:15 https://persistent.oaistatic.com/codex-app-prod/linux/deb stable/main amd64 Packages [784 B]
+Obj:16 http://deb.anydesk.com all InRelease                
+Des:17 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  InRelease [1.578 B]
+Des:18 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  Packages [787 kB]
+Descargados 1.189 kB en 3s (370 kB/s)
+Leyendo lista de paquetes... Hecho
+W: El objetivo Sources (non-free-firmware/source/Sources) está configurado varias veces en /etc/apt/sources.list:7 y /etc/apt/sources.list.d/contrib.list:7
+W: El objetivo Packages (non-free-firmware/binary-amd64/Packages) está configurado varias veces en /etc/apt/sources.list:6 y /etc/apt/sources.list.d/contrib.list:6
+W: El objetivo Packages (non-free-firmware/binary-all/Packages) está configurado varias veces en /etc/apt/sources.list:6 y /etc/apt/sources.list.d/contrib.list:6
+W: El objetivo Translations (non-free-firmware/i18n/Translation-es_ES) está configurado varias veces en /etc/apt/sources.list:6 y /etc/apt/sources.list.d/contrib.list:6
+W: El objetivo Translations (non-free-firmware/i18n/Translation-es) está configurado varias veces en /etc/apt/sources.list:6 y /etc/apt/sources.list.d/contrib.list:6
+W: El objetivo Translations (non-free-firmware/i18n/Translation-en) está configurado varias veces en /etc/apt/sources.list:6 y /etc/apt/sources.list.d/contrib.list:6
+W: El objetivo DEP-11 (non-free-firmware/dep11/Components-amd64.yml) está configurado varias veces en /etc/apt/sources.list:6 y /etc/apt/sources.list.d/contrib.list:6
+W: El objetivo DEP-11 (non-free-firmware/dep11/Components-all.yml) está configurado varias veces en /etc/apt/sources.list:6 y /etc/apt/sources.list.d/contrib.list:6
+W: El objetivo DEP-11-icons-small (non-free-firmware/dep11/icons-48x48.tar) está configurado varias veces en /etc/apt/sources.list:6 y /etc/apt/sources.list.d/contrib.list:6
+W: El objetivo DEP-11-icons (non-free-firmware/dep11/icons-64x64.tar) está configurado varias veces en /etc/apt/sources.list:6 y /etc/apt/sources.list.d/contrib.list:6
+W: El objetivo Sources (non-free-firmware/source/Sources) está configurado varias veces en /etc/apt/sources.list:4 y /etc/apt/sources.list.d/contrib.list:4
+W: El objetivo Packages (non-free-firmware/binary-amd64/Packages) está configurado varias veces en /etc/apt/sources.list:3 y /etc/apt/sources.list.d/contrib.list:3
+W: El objetivo Packages (non-free-firmware/binary-all/Packages) está configurado varias veces en /etc/apt/sources.list:3 y /etc/apt/sources.list.d/contrib.list:3
+W: El objetivo Translations (non-free-firmware/i18n/Translation-es_ES) está configurado varias veces en /etc/apt/sources.list:3 y /etc/apt/sources.list.d/contrib.list:3
+W: El objetivo Translations (non-free-firmware/i18n/Translation-es) está configurado varias veces en /etc/apt/sources.list:3 y /etc/apt/sources.list.d/contrib.list:3
+W: El objetivo Translations (non-free-firmware/i18n/Translation-en) está configurado varias veces en /etc/apt/sources.list:3 y /etc/apt/sources.list.d/contrib.list:3
+W: El objetivo DEP-11 (non-free-firmware/dep11/Components-amd64.yml) está configurado varias veces en /etc/apt/sources.list:3 y /etc/apt/sources.list.d/contrib.list:3
+W: El objetivo DEP-11 (non-free-firmware/dep11/Components-all.yml) está configurado varias veces en /etc/apt/sources.list:3 y /etc/apt/sources.list.d/contrib.list:3
+W: El objetivo DEP-11-icons-small (non-free-firmware/dep11/icons-48x48.tar) está configurado varias veces en /etc/apt/sources.list:3 y /etc/apt/sources.list.d/contrib.list:3
+W: El objetivo DEP-11-icons (non-free-firmware/dep11/icons-64x64.tar) está configurado varias veces en /etc/apt/sources.list:3 y /etc/apt/sources.list.d/contrib.list:3
+W: El objetivo Sources (non-free-firmware/source/Sources) está configurado varias veces en /etc/apt/sources.list:12 y /etc/apt/sources.list.d/contrib.list:12
+W: El objetivo Packages (non-free-firmware/binary-amd64/Packages) está configurado varias veces en /etc/apt/sources.list:11 y /etc/apt/sources.list.d/contrib.list:11
+W: El objetivo Packages (non-free-firmware/binary-all/Packages) está configurado varias veces en /etc/apt/sources.list:11 y /etc/apt/sources.list.d/contrib.list:11
+W: El objetivo Translations (non-free-firmware/i18n/Translation-es_ES) está configurado varias veces en /etc/apt/sources.list:11 y /etc/apt/sources.list.d/contrib.list:11
+W: El objetivo Translations (non-free-firmware/i18n/Translation-es) está configurado varias veces en /etc/apt/sources.list:11 y /etc/apt/sources.list.d/contrib.list:11
+W: El objetivo Translations (non-free-firmware/i18n/Translation-en) está configurado varias veces en /etc/apt/sources.list:11 y /etc/apt/sources.list.d/contrib.list:11
+W: El objetivo DEP-11 (non-free-firmware/dep11/Components-amd64.yml) está configurado varias veces en /etc/apt/sources.list:11 y /etc/apt/sources.list.d/contrib.list:11
+W: El objetivo DEP-11 (non-free-firmware/dep11/Components-all.yml) está configurado varias veces en /etc/apt/sources.list:11 y /etc/apt/sources.list.d/contrib.list:11
+W: El objetivo DEP-11-icons-small (non-free-firmware/dep11/icons-48x48.tar) está configurado varias veces en /etc/apt/sources.list:11 y /etc/apt/sources.list.d/contrib.list:11
+W: El objetivo DEP-11-icons (non-free-firmware/dep11/icons-64x64.tar) está configurado varias veces en /etc/apt/sources.list:11 y /etc/apt/sources.list.d/contrib.list:11
+W: El objetivo Sources (non-free-firmware/source/Sources) está configurado varias veces en /etc/apt/sources.list:4 y /etc/apt/sources.list.d/contrib.list:4
+W: El objetivo Packages (non-free-firmware/binary-amd64/Packages) está configurado varias veces en /etc/apt/sources.list:3 y /etc/apt/sources.list.d/contrib.list:3
+W: El objetivo Packages (non-free-firmware/binary-all/Packages) está configurado varias veces en /etc/apt/sources.list:3 y /etc/apt/sources.list.d/contrib.list:3
+W: El objetivo Translations (non-free-firmware/i18n/Translation-es_ES) está configurado varias veces en /etc/apt/sources.list:3 y /etc/apt/sources.list.d/contrib.list:3
+W: El objetivo Translations (non-free-firmware/i18n/Translation-es) está configurado varias veces en /etc/apt/sources.list:3 y /etc/apt/sources.list.d/contrib.list:3
+W: El objetivo Translations (non-free-firmware/i18n/Translation-en) está configurado varias veces en /etc/apt/sources.list:3 y /etc/apt/sources.list.d/contrib.list:3
+W: El objetivo DEP-11 (non-free-firmware/dep11/Components-amd64.yml) está configurado varias veces en /etc/apt/sources.list:3 y /etc/apt/sources.list.d/contrib.list:3
+W: El objetivo DEP-11 (non-free-firmware/dep11/Components-all.yml) está configurado varias veces en /etc/apt/sources.list:3 y /etc/apt/sources.list.d/contrib.list:3
+W: El objetivo DEP-11-icons-small (non-free-firmware/dep11/icons-48x48.tar) está configurado varias veces en /etc/apt/sources.list:3 y /etc/apt/sources.list.d/contrib.list:3
+W: El objetivo DEP-11-icons (non-free-firmware/dep11/icons-64x64.tar) está configurado varias veces en /etc/apt/sources.list:3 y /etc/apt/sources.list.d/contrib.list:3
+W: El objetivo Sources (non-free-firmware/source/Sources) está configurado varias veces en /etc/apt/sources.list:7 y /etc/apt/sources.list.d/contrib.list:7
+W: El objetivo Packages (non-free-firmware/binary-amd64/Packages) está configurado varias veces en /etc/apt/sources.list:6 y /etc/apt/sources.list.d/contrib.list:6
+W: El objetivo Packages (non-free-firmware/binary-all/Packages) está configurado varias veces en /etc/apt/sources.list:6 y /etc/apt/sources.list.d/contrib.list:6
+W: El objetivo Translations (non-free-firmware/i18n/Translation-es_ES) está configurado varias veces en /etc/apt/sources.list:6 y /etc/apt/sources.list.d/contrib.list:6
+W: El objetivo Translations (non-free-firmware/i18n/Translation-es) está configurado varias veces en /etc/apt/sources.list:6 y /etc/apt/sources.list.d/contrib.list:6
+W: El objetivo Translations (non-free-firmware/i18n/Translation-en) está configurado varias veces en /etc/apt/sources.list:6 y /etc/apt/sources.list.d/contrib.list:6
+W: El objetivo DEP-11 (non-free-firmware/dep11/Components-amd64.yml) está configurado varias veces en /etc/apt/sources.list:6 y /etc/apt/sources.list.d/contrib.list:6
+W: El objetivo DEP-11 (non-free-firmware/dep11/Components-all.yml) está configurado varias veces en /etc/apt/sources.list:6 y /etc/apt/sources.list.d/contrib.list:6
+W: El objetivo DEP-11-icons-small (non-free-firmware/dep11/icons-48x48.tar) está configurado varias veces en /etc/apt/sources.list:6 y /etc/apt/sources.list.d/contrib.list:6
+W: El objetivo DEP-11-icons (non-free-firmware/dep11/icons-64x64.tar) está configurado varias veces en /etc/apt/sources.list:6 y /etc/apt/sources.list.d/contrib.list:6
+W: El objetivo Sources (non-free-firmware/source/Sources) está configurado varias veces en /etc/apt/sources.list:12 y /etc/apt/sources.list.d/contrib.list:12
+W: El objetivo Packages (non-free-firmware/binary-amd64/Packages) está configurado varias veces en /etc/apt/sources.list:11 y /etc/apt/sources.list.d/contrib.list:11
+W: El objetivo Packages (non-free-firmware/binary-all/Packages) está configurado varias veces en /etc/apt/sources.list:11 y /etc/apt/sources.list.d/contrib.list:11
+W: El objetivo Translations (non-free-firmware/i18n/Translation-es_ES) está configurado varias veces en /etc/apt/sources.list:11 y /etc/apt/sources.list.d/contrib.list:11
+W: El objetivo Translations (non-free-firmware/i18n/Translation-es) está configurado varias veces en /etc/apt/sources.list:11 y /etc/apt/sources.list.d/contrib.list:11
+W: El objetivo Translations (non-free-firmware/i18n/Translation-en) está configurado varias veces en /etc/apt/sources.list:11 y /etc/apt/sources.list.d/contrib.list:11
+W: El objetivo DEP-11 (non-free-firmware/dep11/Components-amd64.yml) está configurado varias veces en /etc/apt/sources.list:11 y /etc/apt/sources.list.d/contrib.list:11
+W: El objetivo DEP-11 (non-free-firmware/dep11/Components-all.yml) está configurado varias veces en /etc/apt/sources.list:11 y /etc/apt/sources.list.d/contrib.list:11
+W: El objetivo DEP-11-icons-small (non-free-firmware/dep11/icons-48x48.tar) está configurado varias veces en /etc/apt/sources.list:11 y /etc/apt/sources.list.d/contrib.list:11
+W: El objetivo DEP-11-icons (non-free-firmware/dep11/icons-64x64.tar) está configurado varias veces en /etc/apt/sources.list:11 y /etc/apt/sources.list.d/contrib.list:11
+Leyendo lista de paquetes...
+Creando árbol de dependencias...
+Leyendo la información de estado...
+Se instalarán los siguientes paquetes adicionales:
+  dkms firmware-nvidia-gsp libcuda1 libcudadebugger1 libegl-nvidia0
+  libgles-nvidia1 libgles-nvidia2 libgles1 libglx-nvidia0 libnvcuvid1
+  libnvidia-allocator1 libnvidia-api1 libnvidia-cfg1 libnvidia-egl-gbm1
+  libnvidia-egl-wayland21 libnvidia-egl-xcb1 libnvidia-egl-xlib1
+  libnvidia-eglcore libnvidia-encode1 libnvidia-fbc1 libnvidia-glcore
+  libnvidia-glvkspirv libnvidia-gpucomp libnvidia-ml1 libnvidia-ngx1
+  libnvidia-nvvm4 libnvidia-nvvm704 libnvidia-opticalflow1
+  libnvidia-pkcs11-openssl3 libnvidia-present libnvidia-ptxjitcompiler1
+  libnvidia-rtcore libnvidia-sandboxutils libnvidia-tileiras
+  libnvidia-vksc-core libnvoptix1 libxnvctrl0 nvidia-driver nvidia-driver-cuda
+  nvidia-driver-libs nvidia-egl-icd nvidia-kernel-open-dkms
+  nvidia-kernel-support nvidia-modprobe nvidia-open nvidia-opencl-icd
+  nvidia-persistenced nvidia-powerd nvidia-settings nvidia-vdpau-driver
+  nvidia-vulkan-icd nvidia-xconfig xserver-xorg-video-nvidia
+Paquetes sugeridos:
+  menu nvidia-driver-pinning-620 libnvidia-fbc vulkan-tools
+Paquetes recomendados:
+  libcuda1:i386 nvidia-driver-libs:i386
+Se instalarán los siguientes paquetes NUEVOS:
+  cuda-drivers dkms firmware-nvidia-gsp libcuda1 libcudadebugger1
+  libegl-nvidia0 libgles-nvidia1 libgles-nvidia2 libgles1 libglx-nvidia0
+  libnvcuvid1 libnvidia-allocator1 libnvidia-api1 libnvidia-cfg1
+  libnvidia-egl-gbm1 libnvidia-egl-wayland21 libnvidia-egl-xcb1
+  libnvidia-egl-xlib1 libnvidia-eglcore libnvidia-encode1 libnvidia-fbc1
+  libnvidia-glcore libnvidia-glvkspirv libnvidia-gpucomp libnvidia-ml1
+  libnvidia-ngx1 libnvidia-nvvm4 libnvidia-nvvm704 libnvidia-opticalflow1
+  libnvidia-pkcs11-openssl3 libnvidia-present libnvidia-ptxjitcompiler1
+  libnvidia-rtcore libnvidia-sandboxutils libnvidia-tileiras
+  libnvidia-vksc-core libnvoptix1 libxnvctrl0 nvidia-driver nvidia-driver-cuda
+  nvidia-driver-libs nvidia-egl-icd nvidia-kernel-open-dkms
+  nvidia-kernel-support nvidia-modprobe nvidia-open nvidia-opencl-icd
+  nvidia-persistenced nvidia-powerd nvidia-settings nvidia-vdpau-driver
+  nvidia-vulkan-icd nvidia-xconfig xserver-xorg-video-nvidia
+0 actualizados, 54 nuevos se instalarán, 0 para eliminar y 139 no actualizados.
+Se necesita descargar 368 MB de archivos.
+Se utilizarán 1.282 MB de espacio de disco adicional después de esta operación.
+Des:1 http://deb.debian.org/debian trixie/main amd64 libgles1 amd64 1.7.0-1+b2 [12,1 kB]
+Des:2 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  dkms 3.4.5-1 [56,9 kB]
+Des:3 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  nvidia-modprobe 620.70.10-1 [21,5 kB]
+Des:4 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  nvidia-kernel-support 620.70.10-1 [171 kB]
+Des:5 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  firmware-nvidia-gsp 620.70.10-1 [62,2 MB]
+Des:6 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  nvidia-kernel-open-dkms 620.70.10-1 [15,0 MB]
+Des:7 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libxnvctrl0 620.70.10-1 [11,1 kB]
+Des:8 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  nvidia-settings 620.70.10-1 [766 kB]
+Des:9 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-glvkspirv 620.70.10-1 [3.655 kB]
+Des:10 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-gpucomp 620.70.10-1 [28,9 MB]
+Des:11 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-ml1 620.70.10-1 [824 kB]
+Des:12 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-eglcore 620.70.10-1 [8.854 kB]
+Des:13 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libegl-nvidia0 620.70.10-1 [373 kB]
+Des:14 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libgles-nvidia1 620.70.10-1 [143 kB]
+Des:15 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libgles-nvidia2 620.70.10-1 [153 kB]
+Des:16 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-glcore 620.70.10-1 [9.170 kB]
+Des:17 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libglx-nvidia0 620.70.10-1 [364 kB]
+Des:18 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-allocator1 620.70.10-1 [185 kB]
+Des:19 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-api1 620.70.10-1 [416 kB]
+Des:20 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-cfg1 620.70.10-1 [278 kB]
+Des:21 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-egl-gbm1 1.1.4-2 [13,0 kB]
+Des:22 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-egl-wayland21 1.0.2-1 [36,7 kB]
+Des:23 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-egl-xcb1 1:1.0.6-1 [34,0 kB]
+Des:24 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-egl-xlib1 1:1.0.6-1 [34,7 kB]
+Des:25 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-ngx1 620.70.10-1 [40,8 MB]
+Des:26 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-ptxjitcompiler1 620.70.10-1 [9.629 kB]
+Des:27 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-pkcs11-openssl3 620.70.10-1 [134 kB]
+Des:28 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libcuda1 620.70.10-1 [7.183 kB]
+Des:29 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-present 620.70.10-1 [2.849 kB]
+Des:30 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-rtcore 620.70.10-1 [24,4 MB]
+Des:31 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  nvidia-vulkan-icd 620.70.10-1 [132 kB]
+Des:32 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-vksc-core 620.70.10-1 [3.274 kB]
+Des:33 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvoptix1 620.70.10-1 [71,8 MB]
+Des:34 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  nvidia-egl-icd 620.70.10-1 [132 kB]
+Des:35 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  nvidia-driver-libs 620.70.10-1 [132 kB]
+Des:36 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  xserver-xorg-video-nvidia 620.70.10-1 [1.525 kB]
+Des:37 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  nvidia-vdpau-driver 620.70.10-1 [435 kB]
+Des:38 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  nvidia-powerd 620.70.10-1 [1.330 kB]
+Des:39 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  nvidia-driver 620.70.10-1 [513 kB]
+Des:40 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libcudadebugger1 620.70.10-1 [3.595 kB]
+Des:41 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvcuvid1 620.70.10-1 [2.682 kB]
+Des:42 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-encode1 620.70.10-1 [234 kB]
+Des:43 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-opticalflow1 620.70.10-1 [150 kB]
+Des:44 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-sandboxutils 620.70.10-1 [155 kB]
+Des:45 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-tileiras 620.70.10-1 [28,9 MB]
+Des:46 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-nvvm4 620.70.10-1 [20,3 MB]
+Des:47 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-nvvm704 620.70.10-1 [7.679 kB]
+Des:48 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  nvidia-opencl-icd 620.70.10-1 [7.078 kB]
+Des:49 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  nvidia-persistenced 620.70.10-1 [27,3 kB]
+Des:50 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  nvidia-driver-cuda 620.70.10-1 [812 kB]
+Des:51 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  libnvidia-fbc1 620.70.10-1 [221 kB]
+Des:52 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  nvidia-xconfig 620.70.10-1 [81,4 kB]
+Des:53 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  nvidia-open 620.70.10-1 [2.592 B]
+Des:54 https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64  cuda-drivers 620.70.10-1 [132 kB]
+Descargados 368 MB en 1min 46s (3.477 kB/s)
+Extrayendo plantillas para los paquetes: 100%
+Seleccionando el paquete dkms previamente no seleccionado.
+(Leyendo la base de datos ... 157655 ficheros o directorios instalados actualmente.)
+Preparando para desempaquetar .../archives/dkms_3.4.5-1_all.deb ...
+Desempaquetando dkms (3.4.5-1) ...
+Seleccionando el paquete nvidia-modprobe previamente no seleccionado.
+Preparando para desempaquetar .../nvidia-modprobe_620.70.10-1_amd64.deb ...
+Desempaquetando nvidia-modprobe (620.70.10-1) ...
+Seleccionando el paquete nvidia-kernel-support previamente no seleccionado.
+Preparando para desempaquetar .../nvidia-kernel-support_620.70.10-1_amd64.deb ...
+Desempaquetando nvidia-kernel-support (620.70.10-1) ...
+Seleccionando el paquete firmware-nvidia-gsp previamente no seleccionado.
+Preparando para desempaquetar .../firmware-nvidia-gsp_620.70.10-1_amd64.deb ...
+Desempaquetando firmware-nvidia-gsp (620.70.10-1) ...
+Configurando nvidia-modprobe (620.70.10-1) ...
+Configurando nvidia-kernel-support (620.70.10-1) ...
+update-initramfs: deferring update (trigger activated)
+Seleccionando el paquete nvidia-kernel-open-dkms previamente no seleccionado.
+(Leyendo la base de datos ... 157708 ficheros o directorios instalados actualmente.)
+Preparando para desempaquetar .../00-nvidia-kernel-open-dkms_620.70.10-1_amd64.deb ...
+Desempaquetando nvidia-kernel-open-dkms (620.70.10-1) ...
+Seleccionando el paquete libxnvctrl0:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../01-libxnvctrl0_620.70.10-1_amd64.deb ...
+Desempaquetando libxnvctrl0:amd64 (620.70.10-1) ...
+Seleccionando el paquete nvidia-settings previamente no seleccionado.
+Preparando para desempaquetar .../02-nvidia-settings_620.70.10-1_amd64.deb ...
+Desempaquetando nvidia-settings (620.70.10-1) ...
+Seleccionando el paquete libnvidia-glvkspirv:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../03-libnvidia-glvkspirv_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-glvkspirv:amd64 (620.70.10-1) ...
+Seleccionando el paquete libnvidia-gpucomp:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../04-libnvidia-gpucomp_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-gpucomp:amd64 (620.70.10-1) ...
+Seleccionando el paquete libnvidia-ml1:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../05-libnvidia-ml1_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-ml1:amd64 (620.70.10-1) ...
+Seleccionando el paquete libnvidia-eglcore:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../06-libnvidia-eglcore_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-eglcore:amd64 (620.70.10-1) ...
+Seleccionando el paquete libegl-nvidia0:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../07-libegl-nvidia0_620.70.10-1_amd64.deb ...
+Desempaquetando libegl-nvidia0:amd64 (620.70.10-1) ...
+Seleccionando el paquete libgles1:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../08-libgles1_1.7.0-1+b2_amd64.deb ...
+Desempaquetando libgles1:amd64 (1.7.0-1+b2) ...
+Seleccionando el paquete libgles-nvidia1:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../09-libgles-nvidia1_620.70.10-1_amd64.deb ...
+Desempaquetando libgles-nvidia1:amd64 (620.70.10-1) ...
+Seleccionando el paquete libgles-nvidia2:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../10-libgles-nvidia2_620.70.10-1_amd64.deb ...
+Desempaquetando libgles-nvidia2:amd64 (620.70.10-1) ...
+Seleccionando el paquete libnvidia-glcore:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../11-libnvidia-glcore_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-glcore:amd64 (620.70.10-1) ...
+Seleccionando el paquete libglx-nvidia0:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../12-libglx-nvidia0_620.70.10-1_amd64.deb ...
+Desempaquetando libglx-nvidia0:amd64 (620.70.10-1) ...
+Seleccionando el paquete libnvidia-allocator1:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../13-libnvidia-allocator1_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-allocator1:amd64 (620.70.10-1) ...
+Seleccionando el paquete libnvidia-api1:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../14-libnvidia-api1_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-api1:amd64 (620.70.10-1) ...
+Seleccionando el paquete libnvidia-cfg1:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../15-libnvidia-cfg1_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-cfg1:amd64 (620.70.10-1) ...
+Seleccionando el paquete libnvidia-egl-gbm1:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../16-libnvidia-egl-gbm1_1.1.4-2_amd64.deb ...
+Desempaquetando libnvidia-egl-gbm1:amd64 (1.1.4-2) ...
+Seleccionando el paquete libnvidia-egl-wayland21:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../17-libnvidia-egl-wayland21_1.0.2-1_amd64.deb ...
+Desempaquetando libnvidia-egl-wayland21:amd64 (1.0.2-1) ...
+Seleccionando el paquete libnvidia-egl-xcb1:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../18-libnvidia-egl-xcb1_1%3a1.0.6-1_amd64.deb ...
+Desempaquetando libnvidia-egl-xcb1:amd64 (1:1.0.6-1) ...
+Seleccionando el paquete libnvidia-egl-xlib1:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../19-libnvidia-egl-xlib1_1%3a1.0.6-1_amd64.deb ...
+Desempaquetando libnvidia-egl-xlib1:amd64 (1:1.0.6-1) ...
+Seleccionando el paquete libnvidia-ngx1 previamente no seleccionado.
+Preparando para desempaquetar .../20-libnvidia-ngx1_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-ngx1 (620.70.10-1) ...
+Seleccionando el paquete libnvidia-ptxjitcompiler1:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../21-libnvidia-ptxjitcompiler1_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-ptxjitcompiler1:amd64 (620.70.10-1) ...
+Seleccionando el paquete libnvidia-pkcs11-openssl3:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../22-libnvidia-pkcs11-openssl3_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-pkcs11-openssl3:amd64 (620.70.10-1) ...
+Seleccionando el paquete libcuda1:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../23-libcuda1_620.70.10-1_amd64.deb ...
+Desempaquetando libcuda1:amd64 (620.70.10-1) ...
+Seleccionando el paquete libnvidia-present:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../24-libnvidia-present_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-present:amd64 (620.70.10-1) ...
+Seleccionando el paquete libnvidia-rtcore:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../25-libnvidia-rtcore_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-rtcore:amd64 (620.70.10-1) ...
+Seleccionando el paquete nvidia-vulkan-icd:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../26-nvidia-vulkan-icd_620.70.10-1_amd64.deb ...
+Desempaquetando nvidia-vulkan-icd:amd64 (620.70.10-1) ...
+Seleccionando el paquete libnvidia-vksc-core previamente no seleccionado.
+Preparando para desempaquetar .../27-libnvidia-vksc-core_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-vksc-core (620.70.10-1) ...
+Seleccionando el paquete libnvoptix1:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../28-libnvoptix1_620.70.10-1_amd64.deb ...
+Desempaquetando libnvoptix1:amd64 (620.70.10-1) ...
+Seleccionando el paquete nvidia-egl-icd previamente no seleccionado.
+Preparando para desempaquetar .../29-nvidia-egl-icd_620.70.10-1_amd64.deb ...
+Desempaquetando nvidia-egl-icd (620.70.10-1) ...
+Seleccionando el paquete nvidia-driver-libs:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../30-nvidia-driver-libs_620.70.10-1_amd64.deb ...
+Desempaquetando nvidia-driver-libs:amd64 (620.70.10-1) ...
+Seleccionando el paquete xserver-xorg-video-nvidia previamente no seleccionado.
+Preparando para desempaquetar .../31-xserver-xorg-video-nvidia_620.70.10-1_amd64.deb ...
+Desempaquetando xserver-xorg-video-nvidia (620.70.10-1) ...
+Seleccionando el paquete nvidia-vdpau-driver:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../32-nvidia-vdpau-driver_620.70.10-1_amd64.deb ...
+Desempaquetando nvidia-vdpau-driver:amd64 (620.70.10-1) ...
+Seleccionando el paquete nvidia-powerd previamente no seleccionado.
+Preparando para desempaquetar .../33-nvidia-powerd_620.70.10-1_amd64.deb ...
+Desempaquetando nvidia-powerd (620.70.10-1) ...
+Seleccionando el paquete nvidia-driver previamente no seleccionado.
+Preparando para desempaquetar .../34-nvidia-driver_620.70.10-1_amd64.deb ...
+Desempaquetando nvidia-driver (620.70.10-1) ...
+Seleccionando el paquete libcudadebugger1:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../35-libcudadebugger1_620.70.10-1_amd64.deb ...
+Desempaquetando libcudadebugger1:amd64 (620.70.10-1) ...
+Seleccionando el paquete libnvcuvid1:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../36-libnvcuvid1_620.70.10-1_amd64.deb ...
+Desempaquetando libnvcuvid1:amd64 (620.70.10-1) ...
+Seleccionando el paquete libnvidia-encode1:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../37-libnvidia-encode1_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-encode1:amd64 (620.70.10-1) ...
+Seleccionando el paquete libnvidia-opticalflow1:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../38-libnvidia-opticalflow1_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-opticalflow1:amd64 (620.70.10-1) ...
+Seleccionando el paquete libnvidia-sandboxutils:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../39-libnvidia-sandboxutils_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-sandboxutils:amd64 (620.70.10-1) ...
+Seleccionando el paquete libnvidia-tileiras:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../40-libnvidia-tileiras_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-tileiras:amd64 (620.70.10-1) ...
+Seleccionando el paquete libnvidia-nvvm4:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../41-libnvidia-nvvm4_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-nvvm4:amd64 (620.70.10-1) ...
+Seleccionando el paquete libnvidia-nvvm704:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../42-libnvidia-nvvm704_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-nvvm704:amd64 (620.70.10-1) ...
+Seleccionando el paquete nvidia-opencl-icd:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../43-nvidia-opencl-icd_620.70.10-1_amd64.deb ...
+Desempaquetando nvidia-opencl-icd:amd64 (620.70.10-1) ...
+Seleccionando el paquete nvidia-persistenced previamente no seleccionado.
+Preparando para desempaquetar .../44-nvidia-persistenced_620.70.10-1_amd64.deb ...
+Desempaquetando nvidia-persistenced (620.70.10-1) ...
+Seleccionando el paquete nvidia-driver-cuda previamente no seleccionado.
+Preparando para desempaquetar .../45-nvidia-driver-cuda_620.70.10-1_amd64.deb ...
+Desempaquetando nvidia-driver-cuda (620.70.10-1) ...
+Seleccionando el paquete libnvidia-fbc1:amd64 previamente no seleccionado.
+Preparando para desempaquetar .../46-libnvidia-fbc1_620.70.10-1_amd64.deb ...
+Desempaquetando libnvidia-fbc1:amd64 (620.70.10-1) ...
+Seleccionando el paquete nvidia-xconfig previamente no seleccionado.
+Preparando para desempaquetar .../47-nvidia-xconfig_620.70.10-1_amd64.deb ...
+Desempaquetando nvidia-xconfig (620.70.10-1) ...
+Seleccionando el paquete nvidia-open previamente no seleccionado.
+Preparando para desempaquetar .../48-nvidia-open_620.70.10-1_amd64.deb ...
+Desempaquetando nvidia-open (620.70.10-1) ...
+Seleccionando el paquete cuda-drivers previamente no seleccionado.
+Preparando para desempaquetar .../49-cuda-drivers_620.70.10-1_amd64.deb ...
+Desempaquetando cuda-drivers (620.70.10-1) ...
+Configurando libnvidia-glvkspirv:amd64 (620.70.10-1) ...
+Configurando libnvidia-egl-wayland21:amd64 (1.0.2-1) ...
+Configurando libnvidia-ml1:amd64 (620.70.10-1) ...
+Configurando nvidia-powerd (620.70.10-1) ...
+Configurando libnvidia-cfg1:amd64 (620.70.10-1) ...
+Configurando libnvidia-allocator1:amd64 (620.70.10-1) ...
+Configurando libnvidia-sandboxutils:amd64 (620.70.10-1) ...
+Configurando dkms (3.4.5-1) ...
+Configurando libnvidia-egl-xcb1:amd64 (1:1.0.6-1) ...
+Configurando libxnvctrl0:amd64 (620.70.10-1) ...
+Configurando libnvidia-pkcs11-openssl3:amd64 (620.70.10-1) ...
+Configurando libnvidia-ngx1 (620.70.10-1) ...
+Configurando libgles1:amd64 (1.7.0-1+b2) ...
+Configurando nvidia-vdpau-driver:amd64 (620.70.10-1) ...
+Configurando libnvidia-egl-xlib1:amd64 (1:1.0.6-1) ...
+Configurando firmware-nvidia-gsp (620.70.10-1) ...
+Configurando nvidia-settings (620.70.10-1) ...
+Configurando libnvidia-nvvm704:amd64 (620.70.10-1) ...
+Configurando libnvidia-nvvm4:amd64 (620.70.10-1) ...
+Configurando libnvidia-gpucomp:amd64 (620.70.10-1) ...
+Configurando libnvidia-api1:amd64 (620.70.10-1) ...
+Configurando libnvidia-egl-gbm1:amd64 (1.1.4-2) ...
+Configurando libnvidia-rtcore:amd64 (620.70.10-1) ...
+Configurando libnvidia-eglcore:amd64 (620.70.10-1) ...
+Configurando nvidia-persistenced (620.70.10-1) ...
+nvidia-persistenced.service is a disabled or a static unit, not starting it.
+Configurando nvidia-xconfig (620.70.10-1) ...
+Configurando nvidia-kernel-open-dkms (620.70.10-1) ...
+Loading new nvidia/620.70.10 DKMS files...
+WARNING: No kernel headers were found, skipping module build.
+         To get the headers for the running kernel (6.12.107+deb13-amd64)
+         please install the linux-headers-6.12.107+deb13-amd64 package.
+Configurando libnvidia-tileiras:amd64 (620.70.10-1) ...
+Configurando libnvidia-glcore:amd64 (620.70.10-1) ...
+Configurando libgles-nvidia1:amd64 (620.70.10-1) ...
+Configurando libnvidia-ptxjitcompiler1:amd64 (620.70.10-1) ...
+Configurando libegl-nvidia0:amd64 (620.70.10-1) ...
+Configurando libgles-nvidia2:amd64 (620.70.10-1) ...
+Configurando libcuda1:amd64 (620.70.10-1) ...
+Configurando nvidia-opencl-icd:amd64 (620.70.10-1) ...
+Configurando nvidia-egl-icd (620.70.10-1) ...
+Configurando libglx-nvidia0:amd64 (620.70.10-1) ...
+Configurando xserver-xorg-video-nvidia (620.70.10-1) ...
+Configurando libnvoptix1:amd64 (620.70.10-1) ...
+Configurando nvidia-vulkan-icd:amd64 (620.70.10-1) ...
+Configurando libnvidia-fbc1:amd64 (620.70.10-1) ...
+Configurando libcudadebugger1:amd64 (620.70.10-1) ...
+Configurando libnvidia-present:amd64 (620.70.10-1) ...
+Configurando libnvidia-vksc-core (620.70.10-1) ...
+Configurando nvidia-driver-libs:amd64 (620.70.10-1) ...
+Configurando libnvcuvid1:amd64 (620.70.10-1) ...
+Configurando libnvidia-opticalflow1:amd64 (620.70.10-1) ...
+Configurando nvidia-driver (620.70.10-1) ...
+Configurando libnvidia-encode1:amd64 (620.70.10-1) ...
+Configurando nvidia-driver-cuda (620.70.10-1) ...
+Configurando nvidia-open (620.70.10-1) ...
+Configurando cuda-drivers (620.70.10-1) ...
+Procesando disparadores para desktop-file-utils (0.28-1) ...
+Procesando disparadores para initramfs-tools (0.148.4) ...
+update-initramfs: Generating /boot/initrd.img-6.12.107+deb13-amd64
+Procesando disparadores para hicolor-icon-theme (0.18-2) ...
+Procesando disparadores para gnome-menus (3.36.0-3) ...
+Procesando disparadores para libc-bin (2.41-12+deb13u4) ...
+Procesando disparadores para man-db (2.13.1-1) ...
+Procesando disparadores para dbus (1.16.2-2) ...
+Procesando disparadores para mailcap (3.74) ...
+Leyendo lista de paquetes... Hecho
+Creando árbol de dependencias... Hecho
+Leyendo la información de estado... Hecho
+Se instalarán los siguientes paquetes adicionales:
+  linux-headers-6.12.107+deb13-common linux-kbuild-6.12.107+deb13 pahole
+Se instalarán los siguientes paquetes NUEVOS:
+  linux-headers-6.12.107+deb13-amd64 linux-headers-6.12.107+deb13-common
+  linux-kbuild-6.12.107+deb13 pahole
+0 actualizados, 4 nuevos se instalarán, 0 para eliminar y 139 no actualizados.
+Se necesita descargar 16,4 MB de archivos.
+Se utilizarán 78,0 MB de espacio de disco adicional después de esta operación.
+Des:1 http://deb.debian.org/debian trixie/main amd64 linux-headers-6.12.107+deb13-common all 6.12.107-1 [11,2 MB]
+Des:2 http://deb.debian.org/debian trixie/main amd64 pahole amd64 1.30-1 [259 kB]
+Des:3 http://deb.debian.org/debian trixie/main amd64 linux-kbuild-6.12.107+deb13 amd64 6.12.107-1 [1.797 kB]
+Des:4 http://deb.debian.org/debian trixie/main amd64 linux-headers-6.12.107+deb13-amd64 amd64 6.12.107-1 [3.124 kB]
+Descargados 16,4 MB en 2s (7.319 kB/s)                        
+Seleccionando el paquete linux-headers-6.12.107+deb13-common previamente no seleccionado.
+(Leyendo la base de datos ... 162797 ficheros o directorios instalados actualmente.)
+Preparando para desempaquetar .../linux-headers-6.12.107+deb13-common_6.12.107-1_all.deb ...
+Desempaquetando linux-headers-6.12.107+deb13-common (6.12.107-1) ...
+Seleccionando el paquete pahole previamente no seleccionado.
+Preparando para desempaquetar .../pahole_1.30-1_amd64.deb ...
+Desempaquetando pahole (1.30-1) ...
+Seleccionando el paquete linux-kbuild-6.12.107+deb13 previamente no seleccionado.
+Preparando para desempaquetar .../linux-kbuild-6.12.107+deb13_6.12.107-1_amd64.deb ...
+Desempaquetando linux-kbuild-6.12.107+deb13 (6.12.107-1) ...
+Seleccionando el paquete linux-headers-6.12.107+deb13-amd64 previamente no seleccionado.
+Preparando para desempaquetar .../linux-headers-6.12.107+deb13-amd64_6.12.107-1_amd64.deb ...
+Desempaquetando linux-headers-6.12.107+deb13-amd64 (6.12.107-1) ...
+Configurando linux-headers-6.12.107+deb13-common (6.12.107-1) ...
+Configurando pahole (1.30-1) ...
+Configurando linux-kbuild-6.12.107+deb13 (6.12.107-1) ...
+Configurando linux-headers-6.12.107+deb13-amd64 (6.12.107-1) ...
+/etc/kernel/header_postinst.d/dkms:
+Sign command: /lib/modules/6.12.107+deb13-amd64/build/scripts/sign-file
+Signing key: /var/lib/dkms/mok.key
+Public certificate (MOK): /var/lib/dkms/mok.pub
+Certificate or key are missing, generating self signed certificate for MOK...
+
+Autoinstall of module nvidia/620.70.10 for kernel 6.12.107+deb13-amd64 (x86_64)
+Building module(s)........................ done.
+Signing module /var/lib/dkms/nvidia/620.70.10/build/kernel-open/nvidia.ko
+Signing module /var/lib/dkms/nvidia/620.70.10/build/kernel-open/nvidia-modeset.ko
+Signing module /var/lib/dkms/nvidia/620.70.10/build/kernel-open/nvidia-drm.ko
+Signing module /var/lib/dkms/nvidia/620.70.10/build/kernel-open/nvidia-peermem.ko
+Signing module /var/lib/dkms/nvidia/620.70.10/build/kernel-open/nvidia-uvm.ko
+Installing /lib/modules/6.12.107+deb13-amd64/updates/dkms/nvidia.ko.xz
+Installing /lib/modules/6.12.107+deb13-amd64/updates/dkms/nvidia-modeset.ko.xz
+Installing /lib/modules/6.12.107+deb13-amd64/updates/dkms/nvidia-drm.ko.xz
+Installing /lib/modules/6.12.107+deb13-amd64/updates/dkms/nvidia-peermem.ko.xz
+Installing /lib/modules/6.12.107+deb13-amd64/updates/dkms/nvidia-uvm.ko.xz
+Running depmod.... done.
+
+Autoinstall on 6.12.107+deb13-amd64 succeeded for module(s) nvidia.
+Procesando disparadores para man-db (2.13.1-1) ...
+>>> Reboot to complete NVIDIA CUDA driver install.
+bash: C: orden no encontrada
+omar@omar:~/Descargas$ which ollama
+/usr/local/bin/ollama
+omar@omar:~/Descargas$ 
+
+

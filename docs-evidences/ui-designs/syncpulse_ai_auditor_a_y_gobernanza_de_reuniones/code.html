@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SyncPulse AI — Auditoría y Gobernanza de Reuniones</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#5516be",
+            "error": "#ffb4ab",
+            "secondary-fixed-dim": "#4edea3",
+            "on-secondary-fixed-variant": "#005236",
+            "tertiary-fixed-dim": "#ffb95f",
+            "surface-tint": "#d0bcff",
+            "inverse-primary": "#6d3bd7",
+            "primary-fixed-dim": "#d0bcff",
+            "on-error": "#690005",
+            "surface-container-lowest": "#070e1a",
+            "on-primary-fixed": "#23005c",
+            "on-surface": "#dce2f4",
+            "surface": "#0c141f",
+            "secondary-container": "#00a572",
+            "surface-container-high": "#232a37",
+            "on-primary": "#3c0091",
+            "tertiary-fixed": "#ffddb8",
+            "on-background": "#dce2f4",
+            "surface-container-low": "#151c28",
+            "surface-container": "#19202c",
+            "on-tertiary-fixed": "#2a1700",
+            "on-secondary-container": "#00311f",
+            "error-container": "#93000a",
+            "surface-container-highest": "#2e3542",
+            "on-tertiary": "#472a00",
+            "surface-bright": "#323947",
+            "inverse-surface": "#dce2f4",
+            "on-tertiary-container": "#3e2400",
+            "outline-variant": "#494454",
+            "on-tertiary-fixed-variant": "#653e00",
+            "inverse-on-surface": "#2a313d",
+            "background": "#0c141f",
+            "secondary": "#4edea3",
+            "secondary-fixed": "#6ffbbe",
+            "on-surface-variant": "#cbc3d7",
+            "on-primary-container": "#340080",
+            "tertiary": "#ffb95f",
+            "outline": "#958ea0",
+            "primary-fixed": "#e9ddff",
+            "surface-dim": "#0c141f",
+            "on-secondary-fixed": "#002113",
+            "surface-variant": "#2e3542",
+            "primary": "#d0bcff",
+            "primary-container": "#a078ff",
+            "tertiary-container": "#ca8100",
+            "on-secondary": "#003824"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "code-md": ["JetBrains Mono"],
+            "headline-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "code-sm": ["JetBrains Mono"],
+            "headline-sm": ["Inter"]
+          },
+          "fontSize": {
+            "code-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "code-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      user-select: none;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070e1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2e3542;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #494454;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased h-screen w-screen overflow-hidden flex">
+<!-- LEFT NAVIGATION RAIL -->
+<aside class="w-64 shrink-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between h-full py-space-md px-space-sm select-none">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="flex items-center gap-space-sm px-space-sm py-space-xs">
+<div class="w-8 h-8 rounded-lg bg-primary-container/20 border border-primary/40 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight truncate">SyncPulse AI</span>
+<span class="font-code-sm text-code-sm text-secondary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary inline-block"></span>
+            Motor IA activo
+          </span>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">radar</span>
+<span>Radar de Dependencias</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span>Mapa Topológico</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg bg-primary-container/15 text-primary border-l-2 border-primary font-label-md text-label-md font-semibold transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">record_voice_over</span>
+<span>Auditoría de Reuniones</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">science</span>
+<span>Simulador &amp; Ingesta</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Footer Nav -->
+<div class="flex flex-col gap-space-xs pt-space-md border-t border-outline-variant/60">
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Configuración</span>
+</a>
+</div>
+</aside>
+<!-- MAIN CONTENT COLUMN -->
+<div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+<!-- TOP CONTEXT BAR (60px height) -->
+<header class="h-[60px] shrink-0 bg-surface-container-low border-b border-outline-variant flex justify-between items-center w-full px-space-lg">
+<!-- Left: Project Selector & Live AI Badge -->
+<div class="flex items-center gap-space-md">
+<button class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg bg-surface-container border border-outline-variant hover:bg-surface-container-high transition-colors font-label-lg text-label-lg text-on-surface">
+<span class="material-symbols-outlined text-primary">folder_data</span>
+<span class="font-code-sm text-code-sm">corepay-fintech (4 repos)</span>
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</button>
+<div class="flex items-center gap-space-xs px-space-sm py-1 rounded-lg bg-secondary/10 border border-secondary/30 text-secondary font-code-sm text-code-sm">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span>Motor IA: Activo (vLLM / 1024-dim)</span>
+</div>
+</div>
+<!-- Right: Role Switcher, Primary CTA, Notification Bell -->
+<div class="flex items-center gap-space-md">
+<button class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container border border-outline-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-on-surface-variant">badge</span>
+<span>Vista: <strong class="text-on-surface font-medium">Elena (Tech Lead)</strong></span>
+<span class="material-symbols-outlined">unfold_more</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-1.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary-fixed font-label-lg text-label-lg font-semibold transition-all duration-150 active:scale-[0.98]">
+<span>⚡ Simular Escenario</span>
+</button>
+<button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-error text-on-error font-code-sm text-[10px] font-bold flex items-center justify-center">3</span>
+</button>
+</div>
+</header>
+<!-- MAIN WORKSPACE -->
+<main class="flex-1 overflow-y-auto p-space-lg flex flex-col gap-space-lg bg-surface">
+<!-- Page Title & Context -->
+<div class="flex items-center justify-between">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Auditoría y Gobernanza de Reuniones</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Detección semántica de acuerdos ambiguos, acciones sin responsable y puntos ciegos arquitectónicos.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-code-sm text-code-sm text-on-surface-variant bg-surface-container-low border border-outline-variant px-space-sm py-1 rounded-lg">
+            Última ingesta: hace 14 min
+          </span>
+</div>
+</div>
+<!-- TOP SUMMARY ROW (3 compact developer-focused metric cards) -->
+<section class="grid grid-cols-3 gap-gutter shrink-0">
+<!-- Card 1 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col justify-between gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Claridad Promedio de Acuerdos</span>
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-lg text-headline-lg text-on-surface font-code-md">68 <span class="text-on-surface-variant text-body-md font-normal">/ 100</span></span>
+<span class="font-code-sm text-code-sm text-tertiary">Requiere revisión</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 68%;"></div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-low border border-tertiary/40 rounded-xl p-space-md flex flex-col justify-between gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Puntos Ciegos de Gobernanza</span>
+<span class="material-symbols-outlined text-tertiary">visibility_off</span>
+</div>
+<div class="flex items-baseline gap-space-sm">
+<span class="font-headline-md text-headline-md text-tertiary">2 Dueños de módulo ausentes</span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Impacto directo en contratos de API</span>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col justify-between gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Acciones Huérfanas Detectadas</span>
+<span class="material-symbols-outlined text-error">assignment_late</span>
+</div>
+<div class="flex items-baseline gap-space-sm">
+<span class="font-headline-md text-headline-md text-on-surface">3 acuerdos sin responsable asignado</span>
+</div>
+<span class="font-code-sm text-code-sm text-error">Bloqueo potencial en release v2.4</span>
+</div>
+</section>
+<!-- SPLIT WORKSPACE (2 columns: 35% Left List / 65% Right Detail Panel) -->
+<section class="flex gap-gutter flex-1 min-h-0">
+<!-- LEFT LIST (35% width): Chronological list of ingested conversations -->
+<div class="w-[35%] shrink-0 flex flex-col gap-space-sm overflow-y-auto pr-space-xs">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface">Conversaciones Ingeridas (4)</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Orden cronológico</span>
+</div>
+<!-- Item 1 (Selected) -->
+<div class="bg-surface-container border border-primary rounded-xl p-space-md flex flex-col gap-space-sm cursor-pointer transition-colors">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs text-primary font-code-sm text-code-sm">
+<span class="material-symbols-outlined">videocam</span>
+<span>Google Meet</span>
+</div>
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-tertiary/15 text-tertiary border border-tertiary/30">62/100</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-snug">Sincronización Pasarela Checkout v2</h3>
+<div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/50">
+<span class="font-code-sm text-code-sm text-on-surface-variant">Hoy, 10:30 CET</span>
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-error-container/40 text-error border border-error/40">1 Ausencia Crítica</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-low border border-outline-variant hover:bg-surface-container rounded-xl p-space-md flex flex-col gap-space-sm cursor-pointer transition-colors">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-code-sm text-code-sm">
+<span class="material-symbols-outlined">groups</span>
+<span>Microsoft Teams</span>
+</div>
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-secondary/15 text-secondary border border-secondary/30">84/100</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-snug">Revisión Esquema Eventos Kafka</h3>
+<div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/50">
+<span class="font-code-sm text-code-sm text-on-surface-variant">Ayer, 16:15 CET</span>
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-secondary/15 text-secondary border border-secondary/30">Alineado</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-container-low border border-outline-variant hover:bg-surface-container rounded-xl p-space-md flex flex-col gap-space-sm cursor-pointer transition-colors">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-code-sm text-code-sm">
+<span class="material-symbols-outlined">mail</span>
+<span>Gmail</span>
+</div>
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-error-container/40 text-error border border-error/40">58/100</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-snug">Hilo: Migración Secrets Vault Prod</h3>
+<div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/50">
+<span class="font-code-sm text-code-sm text-on-surface-variant">12 Oct, 11:00 CET</span>
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-tertiary/15 text-tertiary border border-tertiary/30">2 Acciones Huérfanas</span>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="bg-surface-container-low border border-outline-variant hover:bg-surface-container rounded-xl p-space-md flex flex-col gap-space-sm cursor-pointer transition-colors">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-code-sm text-code-sm">
+<span class="material-symbols-outlined">videocam</span>
+<span>Google Meet</span>
+</div>
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-tertiary/15 text-tertiary border border-tertiary/30">71/100</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-snug">Post-mortem Latencia Webhook</h3>
+<div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/50">
+<span class="font-code-sm text-code-sm text-on-surface-variant">10 Oct, 09:45 CET</span>
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-tertiary/15 text-tertiary border border-tertiary/30">1 Alcance Ambiguo</span>
+</div>
+</div>
+</div>
+<!-- RIGHT DETAIL PANEL (65% width) -->
+<div class="w-[65%] flex flex-col gap-space-md overflow-y-auto pr-space-xs">
+<!-- Detail Header -->
+<div class="flex items-center justify-between bg-surface-container-low border border-outline-variant rounded-xl p-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-sm">
+<span class="font-code-sm text-code-sm text-primary bg-primary/10 border border-primary/30 px-2 py-0.5 rounded">MEET-2024-891</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Duración: 42m · 5 participantes</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Sincronización Pasarela Checkout v2</h2>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-sm py-1.5 rounded-lg bg-surface-container border border-outline-variant hover:bg-surface-container-high font-label-md text-label-md text-on-surface transition-colors">
+                Ver Transcripción
+              </button>
+</div>
+</div>
+<!-- Executive Technical Summary Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs text-primary font-label-lg text-label-lg">
+<span class="material-symbols-outlined">summarize</span>
+<span>Resumen Técnico Ejecutivo</span>
+</div>
+<ul class="flex flex-col gap-1.5 font-body-md text-body-md text-on-surface-variant list-disc list-inside">
+<li>Se acordó migrar el endpoint <code class="font-code-sm text-code-sm text-on-surface bg-surface-container px-1.5 py-0.5 rounded">/v2/checkout/authorize</code> a validación estricta de esquema JSON.</li>
+<li>El servicio de idempotencia utilizará claves compuestas (<code class="font-code-sm text-code-sm text-on-surface bg-surface-container px-1.5 py-0.5 rounded">merchant_id + order_uuid</code>) con TTL de 24h en Redis.</li>
+<li>Se pospuso la deprecación de webhooks v1 hasta validar la tasa de errores en el entorno de staging.</li>
+</ul>
+</div>
+<!-- Alerta de Punto Ciego (Stakeholders Omitidos) -->
+<div class="bg-error-container/20 border border-error/50 rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs text-error font-label-lg text-label-lg font-semibold">
+<span class="material-symbols-outlined">warning</span>
+<span>Alerta de Punto Ciego (Stakeholders Omitidos)</span>
+</div>
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-tertiary/20 text-tertiary border border-tertiary/40">No estuvo en la llamada</span>
+</div>
+<div class="flex items-center gap-space-md bg-surface-container-lowest/70 border border-outline-variant rounded-lg p-space-sm">
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0" data-alt="Minimalist technical portrait avatar of a female software engineering lead in a dark obsidian and slate environment, subtle violet rim lighting, clean developer tool aesthetic matching a dark mode UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJMI0MqIJsWl4ywL5HeReRAKRQn7fXZJ867tTbgEECsTCcJiGFk_dlCzpSC6FFvfNAy82GAUNCs6Hvvg8A1d5IbWMW2AabCKufYdmqG2ytLOYzdVHW918UrfLN6GMhnaECZc9Nc4f5ZvL2rCCs1L8Xo1lpqxofk4IviLqrZ5-3POlZy99OelPvqgSNLxQYB6OxU81K-jiRFtLpTfZIF2wRpI4qu1RpLqotq0p8rgra"/>
+<div class="flex flex-col gap-0.5 min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Sofía R. — Owner de <code class="font-code-sm text-code-sm text-primary">mobile-checkout</code></span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Se modificaron reglas del contrato de Checkout que consume su módulo.</p>
+</div>
+<button class="ml-auto shrink-0 px-space-sm py-1.5 rounded-lg bg-surface-container border border-outline-variant hover:bg-surface-container-high font-label-md text-label-md text-on-surface transition-colors">
+                Notificar en Slack
+              </button>
+</div>
+</div>
+<!-- Olores de Gestión (Governance Smells) -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs text-on-surface font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-tertiary">troubleshoot</span>
+<span>Olores de Gestión (Governance Smells)</span>
+</div>
+<div class="grid grid-cols-2 gap-gutter">
+<!-- Card A -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col justify-between gap-space-sm">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-error-container/40 text-error border border-error/40">ACCIÓN HUÉRFANA</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">min 18:42</span>
+</div>
+<blockquote class="font-body-sm text-body-sm text-on-surface italic border-l-2 border-outline-variant pl-space-sm">
+                    "Hay que actualizar las variables de entorno en staging antes del viernes"
+                  </blockquote>
+</div>
+<div class="bg-surface-container border-l-2 border-primary-container rounded-r-lg p-space-sm flex flex-col gap-1">
+<span class="font-code-sm text-code-sm text-primary font-medium">Sugerencia IA:</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Asignar responsable explícito entre Carlos o Diego.</span>
+</div>
+</div>
+<!-- Card B -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col justify-between gap-space-sm">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-tertiary/15 text-tertiary border border-tertiary/30">ALCANCE AMBIGUO</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">min 31:15</span>
+</div>
+<blockquote class="font-body-sm text-body-sm text-on-surface italic border-l-2 border-outline-variant pl-space-sm">
+                    "Luego vemos si aplica a reembolsos parciales"
+                  </blockquote>
+</div>
+<div class="bg-surface-container border-l-2 border-primary-container rounded-r-lg p-space-sm flex flex-col gap-1">
+<span class="font-code-sm text-code-sm text-primary font-medium">Sugerencia IA:</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Definir regla booleana antes de cerrar PR #142.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Átomos de Conocimiento Vectorizados (3) -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs text-on-surface font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-secondary">database</span>
+<span>Átomos de Conocimiento Vectorizados (3)</span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">MongoDB Atlas · Vector Index</span>
+</div>
+<div class="flex flex-col divide-y divide-outline-variant/60">
+<div class="py-space-sm flex items-center justify-between gap-space-md">
+<span class="font-code-sm text-code-sm text-on-surface">1. El endpoint /v2/checkout/authorize rechaza payloads sin campo currency ISO-4217.</span>
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-secondary/15 text-secondary border border-secondary/30 shrink-0">ACTIVE</span>
+</div>
+<div class="py-space-sm flex items-center justify-between gap-space-md">
+<span class="font-code-sm text-code-sm text-on-surface">2. La clave de idempotencia en Redis expira exactamente a las 86400 segundos.</span>
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-secondary/15 text-secondary border border-secondary/30 shrink-0">ACTIVE</span>
+</div>
+<div class="py-space-sm flex items-center justify-between gap-space-md">
+<span class="font-code-sm text-code-sm text-on-surface">3. Los webhooks v1 permanecen activos en modo solo lectura hasta validación en staging.</span>
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-secondary/15 text-secondary border border-secondary/30 shrink-0">ACTIVE</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

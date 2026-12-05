@@ -1,0 +1,196 @@
+{
+  "name": "Critical-Dispatch",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "syncpulse/critical",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {
+          "responseCode": 202
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000021",
+      "name": "Webhook crítico",
+      "webhookId": "91e6aab1-f1c1-4cd1-a91e-000000000121"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SYNCPULSE_API_BASE_URL.replace(/\\/$/, '') + '/api/v1/internal/notifications/' + encodeURIComponent($('Webhook crítico').first().json.body.notification_id) + '/delivery' + '/claim' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {claim_id:String($execution.id), token:$('Webhook crítico').first().json.body.token} }}",
+        "options": {
+          "timeout": 12000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000022",
+      "name": "Reservar envío",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.first().json.claimed === true ? [{json:$('Webhook crítico').first().json.body}] : [];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000023",
+      "name": "Solo entrega reservada"
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.message }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        660,
+        0
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000024",
+      "name": "Enviar Gmail",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $env.SYNCPULSE_API_BASE_URL.replace(/\\/$/, '') + '/api/v1/internal/notifications/' + encodeURIComponent($('Webhook crítico').first().json.body.notification_id) + '/delivery' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {claim_id:String($execution.id), token:$('Webhook crítico').first().json.body.token, status:'SENT', provider_message_id:$json.id} }}",
+        "options": {
+          "timeout": 12000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        -100
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000025",
+      "name": "Confirmar envío",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $env.SYNCPULSE_API_BASE_URL.replace(/\\/$/, '') + '/api/v1/internal/notifications/' + encodeURIComponent($('Webhook crítico').first().json.body.notification_id) + '/delivery' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {claim_id:String($execution.id), token:$('Webhook crítico').first().json.body.token, status:'FAILED'} }}",
+        "options": {
+          "timeout": 12000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        100
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000026",
+      "name": "Registrar fallo",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500
+    }
+  ],
+  "connections": {
+    "Webhook crítico": {
+      "main": [
+        [
+          {
+            "node": "Reservar envío",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reservar envío": {
+      "main": [
+        [
+          {
+            "node": "Solo entrega reservada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Solo entrega reservada": {
+      "main": [
+        [
+          {
+            "node": "Enviar Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar Gmail": {
+      "main": [
+        [
+          {
+            "node": "Confirmar envío",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar fallo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "tags": []
+}

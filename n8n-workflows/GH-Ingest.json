@@ -1,0 +1,360 @@
+{
+  "name": "GH-Ingest",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "syncpulse/github",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000001",
+      "name": "Webhook GitHub",
+      "webhookId": "91e6aab1-f1c1-4cd1-a91e-000000000101"
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst item = $input.first();\nconst secret = $env.SYNCPULSE_GITHUB_WEBHOOK_SECRET;\nconst signature = item.json.headers?.['x-hub-signature-256'] ?? '';\nif (!secret) throw new Error('Configura SYNCPULSE_GITHUB_WEBHOOK_SECRET.');\nif (!/^sha256=[a-f0-9]{64}$/i.test(signature) || !item.binary?.data) {\n  return [{json:{status:403, message:'Firma inválida'}}];\n}\nconst raw = await this.helpers.getBinaryDataBuffer(0, 'data');\nconst expected = crypto.createHmac('sha256', secret).update(raw).digest();\nconst received = Buffer.from(signature.slice(7), 'hex');\nif (!crypto.timingSafeEqual(expected, received)) {\n  return [{json:{status:403, message:'Firma inválida'}}];\n}\nlet body;\ntry { body = JSON.parse(raw.toString('utf8')); }\ncatch { return [{json:{status:400, message:'JSON inválido'}}]; }\nconst event = item.json.headers['x-github-event'];\nif (event === 'ping') return [{json:{status:200, message:'Firma validada'}}];\nconst allowed = ($env.SYNCPULSE_GITHUB_REPOS || '').split(',').map(repo => repo.trim().toLowerCase()).filter(Boolean);\nconst repo = body.repository?.full_name;\nif (!repo || !/^[\\w.-]+\\/[\\w.-]+$/.test(repo) || !allowed.includes(repo.toLowerCase())) {\n  return [{json:{status:403, message:'Repositorio fuera del proyecto'}}];\n}\nconst jobs = [];\nif (event === 'pull_request' && ['opened', 'reopened', 'synchronize', 'ready_for_review'].includes(body.action)) {\n  const pr = body.pull_request;\n  if (Number.isSafeInteger(body.number) && body.number > 0 && /^[a-f0-9]{40}$/i.test(pr?.head?.sha ?? '')) {\n    jobs.push({type:'PULL_REQUEST', key:'pr:' + body.number + ':' + pr.head.sha, path:'pulls/' + body.number + '/files', author:pr.user?.login, branch:pr.head.ref, url:pr.html_url, occurred:pr.updated_at});\n  }\n}\nif (event === 'push' && !body.deleted && body.ref?.startsWith('refs/heads/')) {\n  for (const commit of body.commits ?? []) {\n    if (!/^[a-f0-9]{40}$/i.test(commit.id ?? '')) continue;\n    jobs.push({type:'COMMIT', key:'commit:' + commit.id, path:'commits/' + commit.id, author:commit.author?.username || commit.author?.email, branch:body.ref.slice(11), url:commit.url, occurred:commit.timestamp});\n  }\n}\nreturn [{json:{status:jobs.length ? 202 : 200, message:jobs.length ? 'En cola en n8n' : 'Evento omitido', repo, jobs}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000002",
+      "name": "Validar firma GitHub"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ {message:$json.message} }}",
+        "options": {
+          "responseCode": "={{ $json.status }}"
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        440,
+        0
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000003",
+      "name": "Responder a GitHub"
+    },
+    {
+      "parameters": {
+        "jsCode": "const {repo, jobs} = $input.first().json;\nreturn (jobs ?? []).map(job => ({json:{...job, repo, project:$env.SYNCPULSE_PROJECT_ID || 'corepay'}}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000004",
+      "name": "Eventos GitHub"
+    },
+    {
+      "parameters": {
+        "url": "={{ 'https://api.github.com/repos/' + $json.repo.split('/').map(encodeURIComponent).join('/') + '/' + $json.path + '?per_page=100' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 12000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 2,
+              "batchInterval": 1000
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          },
+          "pagination": {
+            "pagination": {
+              "paginationMode": "responseContainsNextURL",
+              "nextURL": "={{ ($response.headers.link || '').match(/<(https:\\/\\/api\\.github\\.com\\/[^>]+)>;\\s*rel=\"next\"/)?.[1] }}",
+              "paginationCompleteWhen": "other",
+              "completeExpression": "={{ !(($response.headers.link || '').match(/<(https:\\/\\/api\\.github\\.com\\/[^>]+)>;\\s*rel=\"next\"/)?.[1]) }}",
+              "limitPagesFetched": true,
+              "maxRequests": 30
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000005",
+      "name": "Consultar patches",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500
+    },
+    {
+      "parameters": {
+        "jsCode": "const events = new Map();\nfor (const [index, item] of $input.all().entries()) {\n  const job = $('Eventos GitHub').itemMatching(index).json;\n  const page = item.json.body;\n  const files = Array.isArray(page) ? page : page?.files;\n  if (!Array.isArray(files)) throw new Error('GitHub no devolvió archivos.');\n  const key = 'github:' + job.repo.toLowerCase() + ':' + job.key;\n  if (!events.has(key)) {\n    events.set(key, {project_id: job.project, idempotency_key:key, external_ref:key,\n      event_type:job.type, repo_full_name:job.repo,\n      external_url:job.url || null, branch:job.branch || null, occurred_at:job.occurred || null,\n      author:page?.author?.login || job.author || null, files:new Map()});\n  }\n  const event = events.get(key);\n  for (const file of files) {\n    if (!file.filename) continue;\n    const lock = /(?:^|\\/)(?:package-lock\\.json|pnpm-lock\\.yaml|yarn\\.lock|pubspec\\.lock|poetry\\.lock|cargo\\.lock)$/i.test(file.filename);\n    event.files.set(file.filename, {filename:file.filename, status:file.status || null,\n      previous_filename:file.previous_filename || null, patch:!lock && typeof file.patch === 'string' ? file.patch : null});\n  }\n}\nreturn Array.from(events.values(), event => ({json:{...event, files:[...event.files.values()]}}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000006",
+      "name": "Preparar ingesta GitHub"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SYNCPULSE_API_BASE_URL.replace(/\\/$/, '') + '/api/v1/ingest/github' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 12000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        0
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000007",
+      "name": "Entregar eventos GitHub",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 1,
+        "unit": "seconds"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1530,
+        140
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000008",
+      "name": "Esperar antes del reintento",
+      "webhookId": "91e6aab1-f1c1-4cd1-a91e-000000000308"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SYNCPULSE_API_BASE_URL.replace(/\\/$/, '') + '/api/v1/ingest/github' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Preparar ingesta GitHub').item.json }}",
+        "options": {
+          "timeout": 12000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1750,
+        140
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000009",
+      "name": "Reintentar GitHub una vez",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 2,
+        "unit": "seconds"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1970,
+        280
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000091",
+      "name": "Esperar antes del último intento",
+      "webhookId": "91e6aab1-f1c1-4cd1-a91e-000000000391"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SYNCPULSE_API_BASE_URL.replace(/\\/$/, '') + '/api/v1/ingest/github' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Preparar ingesta GitHub').item.json }}",
+        "options": {
+          "timeout": 12000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2190,
+        280
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000092",
+      "name": "Último intento GitHub",
+      "onError": "stopWorkflow"
+    }
+  ],
+  "connections": {
+    "Webhook GitHub": {
+      "main": [
+        [
+          {
+            "node": "Validar firma GitHub",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar firma GitHub": {
+      "main": [
+        [
+          {
+            "node": "Responder a GitHub",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder a GitHub": {
+      "main": [
+        [
+          {
+            "node": "Eventos GitHub",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eventos GitHub": {
+      "main": [
+        [
+          {
+            "node": "Consultar patches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar patches": {
+      "main": [
+        [
+          {
+            "node": "Preparar ingesta GitHub",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar ingesta GitHub": {
+      "main": [
+        [
+          {
+            "node": "Entregar eventos GitHub",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar antes del reintento": {
+      "main": [
+        [
+          {
+            "node": "Reintentar GitHub una vez",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar antes del último intento": {
+      "main": [
+        [
+          {
+            "node": "Último intento GitHub",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Entregar eventos GitHub": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Esperar antes del reintento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reintentar GitHub una vez": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Esperar antes del último intento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "tags": []
+}

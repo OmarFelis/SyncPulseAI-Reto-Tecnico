@@ -1,0 +1,228 @@
+{
+  "name": "Conv-Ingest",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.SYNCPULSE_DRIVE_FOLDER_ID }}"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000011",
+      "name": "Carpeta Drive"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().flatMap((item, index) => {\n  const f = item.json;\n  return f.id && (['application/vnd.google-apps.document','text/plain','text/markdown'].includes(f.mimeType) || /\\.(txt|md|vtt|srt)$/i.test(f.name || ''))\n    ? [{json:f, pairedItem:{item:index}}] : [];\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000012",
+      "name": "Filtrar transcripciones"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "options": {
+          "binaryPropertyName": "data",
+          "googleFileConversion": {
+            "conversion": {
+              "docsToFormat": "text/plain"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        440,
+        0
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000013",
+      "name": "Descargar texto Drive",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500
+    },
+    {
+      "parameters": {
+        "jsCode": "const results = [];\nfor (const [i] of $input.all().entries()) {\n  const file = $('Filtrar transcripciones').itemMatching(i).json;\n  const text = (await this.helpers.getBinaryDataBuffer(i, 'data')).toString('utf8').replace(/^\\uFEFF/, '').trim();\n  if (!text) continue;\n  const participants = text.match(/^\\s*(?:asistentes|participantes|attendees)\\s*:\\s*(.+)$/im)?.[1]\n    ?.split(/\\s*(?:[,;]|\\b(?:y|and)\\b)\\s*/i).map(value => value.trim()).filter(Boolean) || [];\n  const source = /^(transcripci[oó]n|transcript)\\b/i.test(file.name || '') ? 'MEET' : 'DRIVE';\n  const key = 'drive:' + file.id;\n  results.push({json:{project_id:$env.SYNCPULSE_PROJECT_ID || 'corepay',\n    source, idempotency_key:key + ':' + (file.modifiedTime || file.createdTime || 'created'),\n    external_ref:key, title:(file.name || 'Documento Drive').slice(0,512), text, participants,\n    occurred_at:file.modifiedTime || file.createdTime || null, external_url:'https://drive.google.com/open?id=' + encodeURIComponent(file.id)}});\n}\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000014",
+      "name": "Preparar conversación Drive"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {
+          "q": "label:syncpulse-ingest"
+        },
+        "options": {
+          "downloadAttachments": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        260
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000015",
+      "name": "Correos Gmail"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().flatMap(({json:email}) => {\n  if (!email.id) return [];\n  const plain = email.text || String(email.html || '')\n    .replace(/<blockquote\\b[^>]*>[\\s\\S]*?<\\/blockquote>/gi, '')\n    .replace(/<(script|style)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi, '')\n    .replace(/<\\/?(?:br|p|div|li)\\b[^>]*>/gi, '\\n').replace(/<[^>]+>/g, '')\n    .replace(/&nbsp;/gi, ' ').replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/&amp;/gi, '&');\n  const text = plain.split(/^\\s*(?:On .+ wrote:|El .+ escribi[oó]:|-{2,}\\s*(?:Original Message|Mensaje original)\\s*-{2,})\\s*$/im)[0]\n    .split(/\\r?\\n/).filter(line => !/^\\s*>/.test(line)).join('\\n').trim();\n  if (!text) return [];\n  const participants = [...new Set([email.from, email.to, email.cc].flat().flatMap(value =>\n    (value?.value || []).map(address => address.address).filter(Boolean)))];\n  const key = 'gmail:' + email.id;\n  return [{json:{project_id:$env.SYNCPULSE_PROJECT_ID || 'corepay', source:'GMAIL',\n    idempotency_key:key, external_ref:key, title:(email.subject || 'Correo Gmail').slice(0,512), text, participants,\n    occurred_at:email.date || null, external_url:'https://mail.google.com/mail/#all/' + encodeURIComponent(email.id)}}];\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        260
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000016",
+      "name": "Preparar conversación Gmail"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SYNCPULSE_API_BASE_URL.replace(/\\/$/, '') + '/api/v1/ingest/conversations' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 12000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        120
+      ],
+      "id": "91e6aab1-f1c1-4cd1-a91e-000000000017",
+      "name": "Entregar conversación",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500
+    }
+  ],
+  "connections": {
+    "Carpeta Drive": {
+      "main": [
+        [
+          {
+            "node": "Filtrar transcripciones",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtrar transcripciones": {
+      "main": [
+        [
+          {
+            "node": "Descargar texto Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Descargar texto Drive": {
+      "main": [
+        [
+          {
+            "node": "Preparar conversación Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar conversación Drive": {
+      "main": [
+        [
+          {
+            "node": "Entregar conversación",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Correos Gmail": {
+      "main": [
+        [
+          {
+            "node": "Preparar conversación Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar conversación Gmail": {
+      "main": [
+        [
+          {
+            "node": "Entregar conversación",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "tags": []
+}

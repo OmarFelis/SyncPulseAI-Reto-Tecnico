@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SyncPulse AI — Radar de Dependencias</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#002113",
+            "tertiary-container": "#ca8100",
+            "inverse-primary": "#6d3bd7",
+            "surface-container-highest": "#2e3542",
+            "on-tertiary-fixed-variant": "#653e00",
+            "on-primary-container": "#340080",
+            "surface-container-low": "#151c28",
+            "on-secondary": "#003824",
+            "error": "#ffb4ab",
+            "surface": "#0c141f",
+            "inverse-on-surface": "#2a313d",
+            "surface-container": "#19202c",
+            "surface-container-lowest": "#070e1a",
+            "on-primary-fixed-variant": "#5516be",
+            "on-tertiary-fixed": "#2a1700",
+            "on-surface-variant": "#cbc3d7",
+            "secondary-container": "#00a572",
+            "outline": "#958ea0",
+            "on-tertiary": "#472a00",
+            "error-container": "#93000a",
+            "surface-container-high": "#232a37",
+            "primary": "#d0bcff",
+            "inverse-surface": "#dce2f4",
+            "surface-dim": "#0c141f",
+            "secondary-fixed": "#6ffbbe",
+            "surface-variant": "#2e3542",
+            "tertiary": "#ffb95f",
+            "on-primary": "#3c0091",
+            "primary-container": "#a078ff",
+            "surface-bright": "#323947",
+            "surface-tint": "#d0bcff",
+            "secondary": "#4edea3",
+            "primary-fixed-dim": "#d0bcff",
+            "on-primary-fixed": "#23005c",
+            "primary-fixed": "#e9ddff",
+            "on-error-container": "#ffdad6",
+            "tertiary-fixed": "#ffddb8",
+            "on-tertiary-container": "#3e2400",
+            "background": "#0c141f",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-background": "#dce2f4",
+            "on-surface": "#dce2f4",
+            "on-secondary-container": "#00311f",
+            "outline-variant": "#494454",
+            "secondary-fixed-dim": "#4edea3",
+            "on-error": "#690005",
+            "on-secondary-fixed-variant": "#005236"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "code-sm": ["JetBrains Mono"],
+            "headline-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "code-md": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "label-lg": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "code-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "code-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      user-select: none;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c141f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2e3542;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #494454;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased h-screen w-screen overflow-hidden flex">
+<!-- ZONE 1: LEFT NAVIGATION RAIL (220px) -->
+<aside class="w-[220px] shrink-0 bg-surface-container-lowest dark:bg-surface-container-lowest border-r border-outline-variant dark:border-outline-variant h-screen flex flex-col justify-between py-space-md px-space-sm select-none">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="flex items-center gap-space-sm px-space-sm py-space-xs">
+<div class="w-8 h-8 rounded-lg bg-primary/15 border border-primary/40 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" style="font-size: 18px;">radar</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-headline-sm font-headline-sm text-on-surface dark:text-on-surface truncate">SyncPulse AI</span>
+<span class="text-body-sm font-body-sm text-secondary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary inline-block"></span>
+            Motor IA activo
+          </span>
+</div>
+</div>
+<!-- Navigation Items -->
+<nav aria-label="Navegación principal" class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-label-md font-label-md text-primary dark:text-primary border-l-2 border-primary dark:border-primary bg-surface-container/60 hover:bg-surface-container dark:hover:bg-surface-container transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">radar</span>
+<span>Radar</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span>Dependencias</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Equipos</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>Historial</span>
+</a>
+</nav>
+</div>
+<!-- Footer Tab -->
+<div class="pt-space-sm border-t border-outline-variant/50">
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Configuración</span>
+</a>
+</div>
+</aside>
+<!-- RIGHT MAIN COLUMN -->
+<div class="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+<!-- ZONE 2: TOP CONTEXT BAR (60px) -->
+<header class="h-[60px] shrink-0 bg-surface-container-low dark:bg-surface-container-low border-b border-outline-variant dark:border-outline-variant flex justify-between items-center w-full px-space-lg">
+<!-- Left Context Controls -->
+<div class="flex items-center gap-space-md">
+<!-- Project Selector Dropdown -->
+<button class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant hover:bg-surface-container-high text-label-lg font-label-lg text-on-surface transition-all duration-150">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 16px;">folder_code</span>
+<span class="font-code-sm text-code-sm">corepay-fintech (4 repos)</span>
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 16px;">expand_more</span>
+</button>
+<!-- Live AI Engine Health Pill -->
+<div class="hidden lg:flex items-center gap-space-sm px-2.5 py-1 rounded-full bg-secondary/10 border border-secondary/30 text-label-md font-label-md text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-code-sm text-code-sm">Motor IA: Activo (vLLM / 1024-dim)</span>
+</div>
+</div>
+<!-- Right Actions -->
+<div class="flex items-center gap-space-sm">
+<!-- Demo Role Switcher -->
+<button class="flex items-center gap-space-xs px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant hover:bg-surface-container-high text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-all duration-150">
+<span class="material-symbols-outlined text-primary" style="font-size: 16px;">switch_account</span>
+<span>Vista: Elena (Tech Lead)</span>
+</button>
+<!-- Primary CTA: Simular Escenario -->
+<button class="flex items-center gap-space-xs px-3.5 py-1.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container font-label-lg text-label-lg font-semibold shadow-[0_0_16px_rgba(160,120,255,0.28)] transition-all duration-150 active:scale-[0.98]">
+<span>⚡ Simular Escenario</span>
+</button>
+<!-- Notification Bell with Badge 3 -->
+<button aria-label="Notificaciones" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-error-container border border-error text-on-error-container text-[10px] font-semibold flex items-center justify-center">3</span>
+</button>
+<!-- User Avatar -->
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant ml-1" data-alt="Minimalist studio portrait of a female tech lead in her early 30s wearing dark modern glasses and a charcoal crewneck sweater, lit by cool subtle rim light against a deep obsidian slate background, crisp high-contrast developer aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOt2sjl05dxIc6u4Q04iuYZEU9AFM0jEo381kAVc-sAtyRv42pv9bioKAXezvuV0e-5qN0vFuvSEFmrYeTAbp659g-mTamCLBooUMMhq5jpzKEycojesIq1uI0q0qH7fpI9ApR8lbYWXS6S3NJdPgWYoekpgYtzq-Z_o-ucTKeaqFBDD9KLZeDhNH-l_5wsVUBtyP9VdSsVQHJDSthl6Khbs3tO3il6k4KV9WOyKO3"/>
+</div>
+</header>
+<!-- ZONE 3 & 4: MAIN WORKSPACE — MASTER-DETAIL SPLIT VIEW -->
+<main class="flex-1 flex min-h-0 overflow-hidden">
+<!-- LEFT PANE (38% width — Impactos y Colisiones Activas) -->
+<section class="w-[38%] shrink-0 border-r border-outline-variant bg-surface flex flex-col min-h-0">
+<!-- Pane Header & Filter Chips -->
+<div class="p-space-md border-b border-outline-variant flex flex-col gap-space-sm shrink-0">
+<div class="flex items-center justify-between">
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Impactos y Colisiones Activas</h1>
+<span class="font-code-sm text-code-sm text-on-surface-variant">4 activos</span>
+</div>
+<!-- Filter Chips Row -->
+<div class="flex flex-wrap items-center gap-space-xs" id="filter-chips">
+<button class="filter-chip px-2.5 py-1 rounded-lg text-label-md font-label-md bg-primary/15 text-primary border border-primary/40 transition-all" data-filter="all">Todos (4)</button>
+<button class="filter-chip px-2.5 py-1 rounded-lg text-label-md font-label-md bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface transition-all" data-filter="blocker">Bloqueantes (2)</button>
+<button class="filter-chip px-2.5 py-1 rounded-lg text-label-md font-label-md bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface transition-all" data-filter="warning">Advertencias (2)</button>
+<button class="filter-chip px-2.5 py-1 rounded-lg text-code-sm font-code-sm bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface transition-all" data-filter="module">Módulo: payments-api</button>
+</div>
+</div>
+<!-- Scrollable Dependency Cards List -->
+<div class="flex-1 overflow-y-auto p-space-md flex flex-col gap-space-sm" id="cards-list">
+<!-- Card 1 (Selected, active border error) -->
+<article class="dep-card cursor-pointer p-space-md rounded-xl bg-surface-container border border-error shadow-[0_0_0_1px_rgba(255,180,171,0.25)] transition-all duration-150" data-card-id="1" data-type="blocker">
+<div class="flex items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-0.5 rounded-lg bg-error-container/60 border border-error/50 text-error font-code-sm text-code-sm font-semibold">CRITICAL BLOCKER</span>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface-variant font-label-md text-label-md">Desvío Acuerdo vs. Código</span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">IMP-204</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1">POST /checkout exige currency_code obligatorio</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-3">Meet Sprint Sync ↔ PR #142 (payments-api) • Ocurrencias: x2</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center -space-x-2">
+<img class="w-6 h-6 rounded-full object-cover border border-surface-container" data-alt="Close-up studio headshot of a male backend software engineer in his late 20s with short dark hair, wearing a dark hoodie, subtle cool blue-slate lighting on a deep obsidian background, modern tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgOx67CYFIIeJ-9LP-p8uDLlS4Do4-Gu7zCWQ1WECPA9FITEw5-Xh8T5gJtY2Jtpr62JNdHR1Tj9sfu8Vq0Ha3vg3H-TbpTzj8wLkIe4W68NIw9KWIFAjoMP6wQZOGHISDmhVEKsC8qHrsjK4Uiq7BM6YYBE-ak_QamsrTgSul_iQNNkwYS0qnmz5Nodt4UIhIRfGCoQZ_o6zZxmL_DqEcVmgDsk2zhfgLedYO9lv3"/>
+<img class="w-6 h-6 rounded-full object-cover border border-surface-container" data-alt="Close-up studio headshot of a female mobile software engineer in her late 20s with dark wavy hair, wearing a minimalist black turtleneck, cool slate rim lighting against a dark obsidian background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDorHdlIoOcPKjluWAWeHdHZzaj0yT3aQLSDZUSKTYphboDcxtOOZD_9KaqM0wNf2rsMs4iA9lMa57mujeEXXHfA7d4fvSsdtOlu9a-ghP2wQYr0ud5b6GceTNipoGNJrdJ0LpJbk4viloJFk0_wsS2lOf7dWe4RRDbInhAXfwJF6Jqc0IXdUs2X-L28Hi_3ygj0M12iTKl_oXVtkh-zdzbr-EnxLp2JndTsJsF5Vr"/>
+<span class="pl-3 font-label-md text-label-md text-on-surface-variant">Carlos &amp; Sofía</span>
+</div>
+<span class="font-code-sm text-code-sm text-primary">94% certeza</span>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="dep-card cursor-pointer p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant transition-all duration-150" data-card-id="2" data-type="blocker">
+<div class="flex items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-0.5 rounded-lg bg-error-container/60 border border-error/50 text-error font-code-sm text-code-sm font-semibold">CRITICAL BLOCKER</span>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface-variant font-label-md text-label-md">Impacto en Cascada</span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">IMP-205</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1">Rotura de contrato hacia mobile-checkout</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-2">Afecta a Sofía (No asistió a reunión)</p>
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-on-surface-variant">corepay/mobile-app</span>
+<span class="font-code-sm text-code-sm text-primary">89% certeza</span>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="dep-card cursor-pointer p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant transition-all duration-150" data-card-id="3" data-type="warning">
+<div class="flex items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-0.5 rounded-lg bg-tertiary-container/25 border border-tertiary/50 text-tertiary font-code-sm text-code-sm font-semibold">WARNING</span>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface-variant font-label-md text-label-md">Trabajo Duplicado</span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">IMP-198</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1">Middleware Redis Rate-Limiter duplicado</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-2">auth-service (feat/jwt-limiter) ↔ payments-api</p>
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-on-surface-variant">2 repositorios</span>
+<span class="font-code-sm text-code-sm text-primary">82% certeza</span>
+</div>
+</article>
+</div>
+</section>
+<!-- RIGHT PANE (62% width — Inspector Forense de Evidencia) -->
+<section class="flex-1 bg-surface-container-lowest/50 flex flex-col min-h-0 overflow-y-auto p-space-lg gap-space-md" id="inspector-pane">
+<!-- Inspector Header -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-md border-b border-outline-variant">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-code-md text-code-md font-semibold text-on-surface px-2.5 py-1 rounded-lg bg-surface-container border border-outline-variant">IMP-204</span>
+<span class="px-2.5 py-1 rounded-full bg-primary/15 border border-primary/40 text-primary font-code-sm text-code-sm font-medium">Certeza IA: 94%</span>
+<span class="px-2.5 py-1 rounded-lg bg-secondary/10 border border-secondary/30 text-secondary font-label-md text-label-md flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 14px;">mail</span>
+              Notificado vía n8n (Gmail ✓)
+            </span>
+</div>
+<!-- 3 Action Buttons -->
+<div class="flex items-center gap-space-sm">
+<button class="px-3 py-1.5 rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg font-semibold hover:bg-secondary-fixed transition-all duration-150 active:scale-[0.98]">
+              Marcar Alineado
+            </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-all duration-150">
+              En Seguimiento
+            </button>
+<button class="px-3 py-1.5 rounded-lg text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container hover:text-on-surface transition-all duration-150">
+              Descartar Falso Positivo
+            </button>
+</div>
+</div>
+<!-- AI RATIONALE BANNER -->
+<div class="p-space-md rounded-xl bg-primary/10 border border-primary/30 border-l-4 border-l-primary flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary mt-0.5 shrink-0">psychology</span>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-primary font-semibold">Razonamiento IA • Desvío de Contrato</span>
+<p class="font-body-md text-body-md text-on-surface">
+              El PR #142 de Carlos devuelve <code class="font-code-sm text-code-sm px-1.5 py-0.5 rounded bg-surface-container text-error">HTTP 422</code> si falta <code class="font-code-sm text-code-sm px-1.5 py-0.5 rounded bg-surface-container text-primary">currency_code</code>, contradiciendo el acuerdo verbal de mantenerlo opcional por 2 sprints para no romper la app móvil de Sofía.
+            </p>
+</div>
+</div>
+<!-- SIDE-BY-SIDE EVIDENCE COMPARISON (2 equal columns) -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-space-md flex-1 min-h-0">
+<!-- Column A: Evidencia Conversacional • Google Meet -->
+<div class="rounded-xl bg-surface-container border border-outline-variant flex flex-col overflow-hidden">
+<div class="px-space-md py-3 bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-size: 18px;">videocam</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Evidencia Conversacional • Google Meet</span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Hoy • 14:22</span>
+</div>
+<div class="p-space-md flex flex-col gap-space-md flex-1">
+<div class="flex items-center justify-between text-label-md font-label-md text-on-surface-variant">
+<span>Orador: <strong class="text-on-surface">Elena (Tech Lead)</strong></span>
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant">Sprint Sync #14</span>
+</div>
+<blockquote class="p-space-md rounded-lg bg-surface-container-lowest border border-outline-variant border-l-2 border-l-secondary font-body-lg text-body-lg text-on-surface italic">
+                “Dejemos <span class="font-code-md text-code-md not-italic text-secondary">currency_code</span> opcional dos sprints más en checkout mientras móvil migra la pasarela.”
+              </blockquote>
+<div class="mt-auto pt-space-sm border-t border-outline-variant/60 flex items-center justify-between font-code-sm text-code-sm text-on-surface-variant">
+<span>Transcripción verificada</span>
+<span class="text-secondary">Acuerdo vigente</span>
+</div>
+</div>
+</div>
+<!-- Column B: Evidencia en Código • GitHub PR #142 -->
+<div class="rounded-xl bg-surface-container border border-outline-variant flex flex-col overflow-hidden">
+<div class="px-space-md py-3 bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" style="font-size: 18px;">code</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Evidencia en Código • GitHub PR #142</span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">@cmendez</span>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm flex-1">
+<div class="flex items-center justify-between flex-wrap gap-2 font-code-sm text-code-sm text-on-surface-variant">
+<span>corepay/payments-api</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-primary">feat/checkout-v2</span>
+</div>
+<!-- Dark Monospace Code Diff Block -->
+<div class="rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden font-code-sm text-code-sm flex-1">
+<div class="px-3 py-1.5 bg-surface-container-low border-b border-outline-variant text-on-surface-variant flex items-center justify-between">
+<span>app/schemas/checkout.py</span>
+<span>Líneas 41–44</span>
+</div>
+<div class="p-2 flex flex-col">
+<div class="flex items-center gap-3 px-2 py-1 text-on-surface-variant">
+<span class="w-6 text-right select-none opacity-50">41</span>
+<span>class CheckoutRequest(BaseModel):</span>
+</div>
+<div class="flex items-center gap-3 px-2 py-1 bg-error-container/35 text-error rounded">
+<span class="w-6 text-right select-none opacity-70">42</span>
+<span>-   currency_code: Optional[str] = None</span>
+</div>
+<div class="flex items-center gap-3 px-2 py-1 bg-secondary/15 text-secondary rounded mt-0.5">
+<span class="w-6 text-right select-none opacity-70">43</span>
+<span>+   currency_code: str = Field(..., min_length=3)</span>
+</div>
+<div class="flex items-center gap-3 px-2 py-1 text-on-surface-variant">
+<span class="w-6 text-right select-none opacity-50">44</span>
+<span>    amount_cents: int = Field(..., gt=0)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Compact Timeline Strip -->
+<div class="px-space-md py-2.5 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-between gap-space-sm shrink-0">
+<div class="flex items-center gap-2 font-code-sm text-code-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary" style="font-size: 16px;">verified_user</span>
+<span>Historial de refuerzo: 2 commits detectados bajo la misma firma SHA-256 (sin spam de alertas)</span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant hidden sm:inline">sha256:9f8a…3c1d</span>
+</div>
+</section>
+</main>
+</div>
+<script>
+    // Lightweight interactive selection for Dependency Cards & Filter Chips
+    const cards = document.querySelectorAll('.dep-card');
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        cards.forEach(c => {
+          c.classList.remove('bg-surface-container', 'border-error', 'shadow-[0_0_0_1px_rgba(255,180,171,0.25)]');
+          c.classList.add('bg-surface-container-low', 'border-outline-variant');
+        });
+        card.classList.remove('bg-surface-container-low', 'border-outline-variant');
+        card.classList.add('bg-surface-container', 'border-error', 'shadow-[0_0_0_1px_rgba(255,180,171,0.25)]');
+      });
+    });
+
+    const chips = document.querySelectorAll('.filter-chip');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(ch => {
+          ch.classList.remove('bg-primary/15', 'text-primary', 'border-primary/40');
+          ch.classList.add('bg-surface-container', 'text-on-surface-variant', 'border-outline-variant');
+        });
+        chip.classList.remove('bg-surface-container', 'text-on-surface-variant', 'border-outline-variant');
+        chip.classList.add('bg-primary/15', 'text-primary', 'border-primary/40');
+      });
+    });
+  </script>
+</body></html>

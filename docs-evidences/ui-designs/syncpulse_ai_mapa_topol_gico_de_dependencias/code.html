@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SyncPulse AI — Mapa Topológico de Dependencias</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#958ea0",
+            "on-primary": "#3c0091",
+            "on-secondary-container": "#00311f",
+            "surface-container-low": "#151c28",
+            "secondary": "#4edea3",
+            "secondary-fixed-dim": "#4edea3",
+            "inverse-primary": "#6d3bd7",
+            "on-primary-fixed": "#23005c",
+            "on-primary-fixed-variant": "#5516be",
+            "primary-fixed-dim": "#d0bcff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "surface-container-lowest": "#070e1a",
+            "background": "#0c141f",
+            "primary-container": "#a078ff",
+            "surface": "#0c141f",
+            "on-surface": "#dce2f4",
+            "surface-tint": "#d0bcff",
+            "on-tertiary": "#472a00",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface-container-highest": "#2e3542",
+            "on-error-container": "#ffdad6",
+            "surface-container-high": "#232a37",
+            "secondary-container": "#00a572",
+            "on-background": "#dce2f4",
+            "surface-dim": "#0c141f",
+            "surface-variant": "#2e3542",
+            "on-error": "#690005",
+            "tertiary-container": "#ca8100",
+            "secondary-fixed": "#6ffbbe",
+            "inverse-surface": "#dce2f4",
+            "on-tertiary-fixed": "#2a1700",
+            "on-secondary-fixed": "#002113",
+            "tertiary-fixed": "#ffddb8",
+            "error": "#ffb4ab",
+            "error-container": "#93000a",
+            "primary-fixed": "#e9ddff",
+            "surface-container": "#19202c",
+            "on-primary-container": "#340080",
+            "surface-bright": "#323947",
+            "outline-variant": "#494454",
+            "on-surface-variant": "#cbc3d7",
+            "on-secondary": "#003824",
+            "inverse-on-surface": "#2a313d",
+            "on-tertiary-container": "#3e2400",
+            "on-secondary-fixed-variant": "#005236",
+            "tertiary": "#ffb95f",
+            "primary": "#d0bcff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "code-sm": ["JetBrains Mono"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "code-md": ["JetBrains Mono"],
+            "body-sm": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "code-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "code-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      user-select: none;
+    }
+    .canvas-dots {
+      background-image: radial-gradient(rgba(149, 142, 160, 0.16) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    @keyframes pulse-border {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 180, 171, 0.35); }
+      50% { box-shadow: 0 0 0 5px rgba(255, 180, 171, 0); }
+    }
+    .animate-crimson-pulse {
+      animation: pulse-border 2.2s infinite;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased overflow-hidden h-screen w-screen flex">
+<!-- Left Navigation Rail (SideNavBar) -->
+<aside class="w-[240px] shrink-0 bg-surface-container-lowest border-r border-outline-variant h-screen flex flex-col justify-between py-space-md px-space-sm select-none">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="flex items-center gap-space-sm px-space-sm py-space-xs">
+<div class="w-8 h-8 rounded-lg bg-primary-container/20 border border-primary/40 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight truncate">SyncPulse AI</span>
+<span class="font-label-md text-label-md text-secondary flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+            Motor IA activo
+          </span>
+</div>
+</div>
+<!-- Primary Navigation Items -->
+<nav aria-label="Navegación principal" class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-primary border-l-2 border-primary bg-surface-container font-label-md text-label-md font-semibold transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="hub" style="font-variation-settings: 'FILL' 1;">hub</span>
+<span class="truncate">Mapa Topológico</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="radar">radar</span>
+<span class="truncate">Radar de Dependencias</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="truncate">Auditoría de Reuniones</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="truncate">Simulador &amp; Ingesta</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="flex flex-col gap-space-xs border-t border-outline-variant/60 pt-space-sm">
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="truncate">Configuración</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<div class="flex-1 flex flex-col min-w-0 h-screen">
+<!-- Top Context Bar (TopNavBar) -->
+<header class="h-[60px] shrink-0 bg-surface-container-low border-b border-outline-variant flex justify-between items-center w-full px-space-lg">
+<!-- Left Context: Project Selector & AI Engine Pill -->
+<div class="flex items-center gap-space-md">
+<button class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-primary" data-icon="folder_data">folder_data</span>
+<span class="font-code-sm text-code-sm">corepay-fintech (4 repos)</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</button>
+<div class="hidden lg:flex items-center gap-space-xs px-2.5 py-1 rounded-lg bg-secondary/10 border border-secondary/30 text-secondary font-code-sm text-code-sm">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span>Motor IA: Activo (vLLM / 1024-dim)</span>
+</div>
+</div>
+<!-- Right Context: Role Switcher, Primary CTA, Notifications, Avatar -->
+<div class="flex items-center gap-space-sm">
+<button class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container border border-outline-variant hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+<span>Vista: Elena (Tech Lead)</span>
+<span class="material-symbols-outlined" data-icon="unfold_more">unfold_more</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container font-label-lg text-label-lg font-semibold transition-all duration-150 active:scale-[0.98]" onclick="triggerSimulation()" type="button">
+<span>⚡ Simular Escenario</span>
+</button>
+<button aria-label="Notificaciones" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-error text-on-error font-code-sm text-[10px] font-semibold flex items-center justify-center">3</span>
+</button>
+<img alt="Avatar de usuario" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="Minimalist technical portrait avatar of a female tech lead in a dark obsidian and slate environment, subtle violet rim lighting, clean modern engineering aesthetic, high contrast, crisp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnkDVBvBh1BckDRE-4h8Z637MNSha9p-Lu_pcEySAwRhF2rky2GvtVqFdCSac9bjA_0RaxnGLdjfiwhMzRCYFm9LgHBE_j87yGZ_9y7hHZRz5EDgBrUxVQdZvDXld5eVSxmteP5WXKx3T_aKrOphGgkRE22KGF9F-FXIOx_DALFkGjok5xhwl-U8eBG-5J8iyZrJHDoW6LhoDHGMcL1TuRnUbW1ZXsaBDO9Mw9mWUl"/>
+</div>
+</header>
+<!-- Main Workspace: 70% Graph Canvas + 30% Live Simulation Drawer -->
+<main class="flex-1 flex min-h-0 overflow-hidden">
+<!-- 1. CENTER INTERACTIVE NODE GRAPH CANVAS (70% width) -->
+<section class="w-[70%] relative bg-background canvas-dots overflow-hidden flex flex-col">
+<!-- Top-Left Floating Legend & Controls Bar -->
+<div class="absolute top-space-md left-space-md z-20 flex flex-wrap items-center gap-space-sm bg-surface-container-low/95 backdrop-blur-sm border border-outline-variant rounded-xl px-3 py-2">
+<div class="flex items-center gap-space-md pr-3 border-r border-outline-variant">
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface-variant">
+<span class="w-5 h-0.5 bg-outline"></span>
+<span>Dependencia Declarada</span>
+</div>
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-primary">
+<span class="w-5 h-0.5 border-t-2 border-dashed border-primary"></span>
+<span>Descubierto por IA</span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Acercar" type="button">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<span class="font-code-sm text-code-sm text-on-surface px-1">100%</span>
+<button class="p-1 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Alejar" type="button">
+<span class="material-symbols-outlined" data-icon="remove">remove</span>
+</button>
+<button class="p-1 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors ml-1" title="Centrar vista" type="button">
+<span class="material-symbols-outlined" data-icon="center_focus_strong">center_focus_strong</span>
+</button>
+</div>
+</div>
+<!-- SVG Directional Edges Layer -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-0" preserveaspectratio="xMidYMid meet" viewbox="0 0 1000 760">
+<defs>
+<marker id="arrow-slate" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#958ea0"></path>
+</marker>
+<marker id="arrow-violet" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#a078ff"></path>
+</marker>
+</defs>
+<!-- Solid Slate Edge: mobile-checkout -> payments-api -->
+<path d="M 290 215 C 390 215, 420 265, 520 265" fill="none" marker-end="url(#arrow-slate)" stroke="#958ea0" stroke-width="2"></path>
+<!-- Solid Slate Edge: payments-api -> billing-webhooks -->
+<path d="M 660 340 C 660 410, 680 440, 680 490" fill="none" marker-end="url(#arrow-slate)" stroke="#958ea0" stroke-width="2"></path>
+<!-- Dashed Violet AI-Discovered Edge: auth-service <-> payments-api -->
+<path d="M 290 520 C 400 520, 440 315, 520 315" fill="none" marker-end="url(#arrow-violet)" stroke="#a078ff" stroke-dasharray="6 5" stroke-width="2"></path>
+</svg>
+<!-- Glowing Crimson Collision Badge on mobile-checkout -> payments-api edge -->
+<div class="absolute left-[36%] top-[27%] z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container/90 border border-error text-on-error-container font-code-sm text-code-sm shadow-lg animate-crimson-pulse">
+<span class="material-symbols-outlined text-error" data-icon="warning" style="font-size: 14px;">warning</span>
+<span>Colisión de Contrato API</span>
+</div>
+<!-- AI-Discovered Edge Label -->
+<div class="absolute left-[26%] top-[53%] z-10 px-2.5 py-1 rounded-lg bg-surface-container-low/95 border border-primary/50 text-primary font-code-sm text-code-sm">
+          Similitud Vectorial 0.89 (Código Duplicado)
+        </div>
+<!-- Node 1: mobile-checkout (Amber Warning) -->
+<div class="absolute left-[7%] top-[18%] z-10 w-[250px] bg-surface-container rounded-xl border border-tertiary p-space-md transition-all duration-150 hover:bg-surface-container-high cursor-pointer">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-code-md text-code-md font-semibold text-on-surface">mobile-checkout</span>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-tertiary/15 border border-tertiary/40 text-tertiary font-code-sm text-code-sm">Desvío</span>
+</div>
+<div class="flex flex-col gap-1 font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center justify-between">
+<span>Owner:</span>
+<span class="text-on-surface font-medium">Sofía</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Repo:</span>
+<span class="font-code-sm text-code-sm text-on-surface">corepay-app</span>
+</div>
+</div>
+</div>
+<!-- Node 2: payments-api (Crimson Pulsing Border + 2 Bloqueos) -->
+<div class="absolute left-[52%] top-[24%] z-10 w-[265px] bg-surface-container rounded-xl border-2 border-error p-space-md animate-crimson-pulse transition-all duration-150 hover:bg-surface-container-high cursor-pointer">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+<span class="font-code-md text-code-md font-semibold text-on-surface">payments-api</span>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-error-container border border-error text-on-error-container font-code-sm text-code-sm font-semibold">2 Bloqueos</span>
+</div>
+<div class="flex flex-col gap-1 font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center justify-between">
+<span>Owner:</span>
+<span class="text-on-surface font-medium">Carlos</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Repo:</span>
+<span class="font-code-sm text-code-sm text-on-surface">corepay-backend</span>
+</div>
+</div>
+</div>
+<!-- Node 3: auth-service (Amber Border + Trabajo Duplicado) -->
+<div class="absolute left-[8%] top-[64%] z-10 w-[260px] bg-surface-container rounded-xl border border-tertiary p-space-md transition-all duration-150 hover:bg-surface-container-high cursor-pointer">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-code-md text-code-md font-semibold text-on-surface">auth-service</span>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-tertiary/15 border border-tertiary/40 text-tertiary font-code-sm text-code-sm">Trabajo Duplicado</span>
+</div>
+<div class="flex flex-col gap-1 font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center justify-between">
+<span>Owner:</span>
+<span class="text-on-surface font-medium">Diego</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Repo:</span>
+<span class="font-code-sm text-code-sm text-on-surface">corepay-auth</span>
+</div>
+</div>
+</div>
+<!-- Node 4: billing-webhooks (Emerald Healthy Border + Alineado) -->
+<div class="absolute left-[54%] top-[64%] z-10 w-[255px] bg-surface-container rounded-xl border border-secondary p-space-md transition-all duration-150 hover:bg-surface-container-high cursor-pointer">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-code-md text-code-md font-semibold text-on-surface">billing-webhooks</span>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-secondary/15 border border-secondary/40 text-secondary font-code-sm text-code-sm">Alineado</span>
+</div>
+<div class="flex flex-col gap-1 font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center justify-between">
+<span>Owner:</span>
+<span class="text-on-surface font-medium">Elena</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Repo:</span>
+<span class="font-code-sm text-code-sm text-on-surface">corepay-billing</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. RIGHT LIVE SIMULATION & PIPELINE DRAWER (30% width) -->
+<aside class="w-[30%] bg-surface-container-low border-l border-outline-variant flex flex-col justify-between p-space-md overflow-y-auto">
+<div class="flex flex-col gap-space-md">
+<!-- Drawer Header -->
+<div class="flex items-center justify-between border-b border-outline-variant pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary" data-icon="science">science</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Inyector de Escenarios Demo (Zero-Setup)</h2>
+</div>
+</div>
+<!-- 3 Selectable Scenario Radio Cards -->
+<div class="flex flex-col gap-space-sm" id="scenario-list">
+<!-- Card 1 (Selected) -->
+<label class="scenario-card cursor-pointer rounded-xl bg-surface-container border-2 border-primary p-3 flex items-start gap-2.5 transition-all duration-150">
+<input checked="" class="mt-1 text-primary-container bg-background border-outline-variant focus:ring-primary-container" name="scenario" type="radio" value="1"/>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Desvío Acuerdo-Código + Ausencia</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Detecta cambio de payload en <code class="font-code-sm text-code-sm text-primary">payments-api</code> sin actualizar contrato en <code class="font-code-sm text-code-sm text-primary">mobile-checkout</code>.</span>
+</div>
+</label>
+<!-- Card 2 -->
+<label class="scenario-card cursor-pointer rounded-xl bg-surface-container border border-outline-variant hover:border-outline p-3 flex items-start gap-2.5 transition-all duration-150">
+<input class="mt-1 text-primary-container bg-background border-outline-variant focus:ring-primary-container" name="scenario" type="radio" value="2"/>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Trabajo Duplicado entre Husos Horarios</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Cruza embeddings de PRs recientes entre <code class="font-code-sm text-code-sm text-primary">auth-service</code> y <code class="font-code-sm text-code-sm text-primary">payments-api</code>.</span>
+</div>
+</label>
+<!-- Card 3 -->
+<label class="scenario-card cursor-pointer rounded-xl bg-surface-container border border-outline-variant hover:border-outline p-3 flex items-start gap-2.5 transition-all duration-150">
+<input class="mt-1 text-primary-container bg-background border-outline-variant focus:ring-primary-container" name="scenario" type="radio" value="3"/>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Deduplicación + Evolución de Memoria</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Consolida decisiones de arquitectura previas en el grafo semántico sin duplicar alertas.</span>
+</div>
+</label>
+</div>
+<!-- Toggle Switch -->
+<div class="flex items-center justify-between py-2 px-3 rounded-lg bg-surface-container border border-outline-variant">
+<span class="font-label-md text-label-md text-on-surface">Limpiar estado previo antes de ejecutar</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Primary Action Button -->
+<button class="w-full py-2.5 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 transition-all duration-150 active:scale-[0.98]" onclick="triggerSimulation()" type="button">
+<span class="material-symbols-outlined" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span>Ejecutar Pipeline Real (202 Accepted)</span>
+</button>
+</div>
+<!-- LIVE TELEMETRY STEPPER Card -->
+<div class="mt-space-md rounded-xl bg-surface-container-lowest border border-outline-variant p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between border-b border-outline-variant/60 pb-2">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Telemetría en Vivo</span>
+<span class="font-code-sm text-code-sm text-primary bg-primary/10 px-2 py-0.5 rounded-lg border border-primary/30">evt_9f82a</span>
+</div>
+<div class="flex flex-col gap-2 font-code-sm text-code-sm" id="telemetry-steps">
+<div class="flex items-center gap-2 text-secondary">
+<span>[✓]</span>
+<span>1. Ingesta &amp; Idempotencia (12 ms)</span>
+</div>
+<div class="flex items-center gap-2 text-secondary">
+<span>[✓]</span>
+<span>2. Extracción Atómica LLM (1,420 ms)</span>
+</div>
+<div class="flex items-center gap-2 text-primary">
+<span class="animate-pulse">[●]</span>
+<span>3. Cruce Vectorial Atlas + Juez IA (En curso...)</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span>[○]</span>
+<span>4. Despacho n8n &amp; Persistencia</span>
+</div>
+</div>
+</div>
+</aside>
+</main>
+</div>
+<script>
+    document.querySelectorAll('input[name="scenario"]').forEach((radio) => {
+      radio.addEventListener('change', (e) => {
+        document.querySelectorAll('.scenario-card').forEach((card) => {
+          card.classList.remove('border-2', 'border-primary');
+          card.classList.add('border', 'border-outline-variant');
+        });
+        const selectedCard = e.target.closest('.scenario-card');
+        selectedCard.classList.remove('border', 'border-outline-variant');
+        selectedCard.classList.add('border-2', 'border-primary');
+      });
+    });
+
+    function triggerSimulation() {
+      const steps = document.getElementById('telemetry-steps');
+      steps.innerHTML = `
+        <div class="flex items-center gap-2 text-secondary">
+          <span>[✓]</span>
+          <span>1. Ingesta &amp; Idempotencia (9 ms)</span>
+        </div>
+        <div class="flex items-center gap-2 text-secondary">
+          <span>[✓]</span>
+          <span>2. Extracción Atómica LLM (1,180 ms)</span>
+        </div>
+        <div class="flex items-center gap-2 text-secondary">
+          <span>[✓]</span>
+          <span>3. Cruce Vectorial Atlas + Juez IA (640 ms)</span>
+        </div>
+        <div class="flex items-center gap-2 text-primary">
+          <span class="animate-pulse">[●]</span>
+          <span>4. Despacho n8n &amp; Persistencia (En curso...)</span>
+        </div>
+      `;
+    }
+  </script>
+</body></html>
