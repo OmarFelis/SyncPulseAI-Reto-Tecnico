@@ -29,6 +29,7 @@ class ImpactSummary(BaseModel):
     occurrence_count: int
     occurred_at: datetime
     latest_evidence_at: datetime | None = None
+    simulation_run_id: str | None = None
 
 
 class ImpactDetail(ImpactSummary):

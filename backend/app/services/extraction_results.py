@@ -8,6 +8,8 @@ from app.models.ingest import EventState
 from app.models.topology import ProjectTopology
 from app.services.preprocessing import resolve_modules
 
+MAX_PATCH_CONTEXT_CHARS = 6000
+
 
 class ExtractionRejected(RuntimeError):
     """A stable error code describing an event that cannot be extracted."""
@@ -177,7 +179,14 @@ def patch_context(patch: str, snippet: str) -> str:
     first = patch.count("\n", 0, offset)
     last = patch.count("\n", 0, offset + len(snippet.rstrip("\r\n")))
     lines = patch.splitlines(keepends=True)
-    return "".join(lines[max(first - 4, 0):last + 5])
+    context_start = max(first - 4, 0)
+    context = "".join(lines[context_start:last + 5])
+    budget = max(MAX_PATCH_CONTEXT_CHARS, len(snippet))
+    if len(context) <= budget:
+        return context
+    quote_start = offset - sum(len(line) for line in lines[:context_start])
+    start = max(0, quote_start - (budget - len(snippet)) // 2)
+    return context[start:start + budget]
 
 
 def citable_evidence(atom: dict) -> str:
@@ -229,8 +238,11 @@ def github_extraction_from_locations(
     )
 
 
-def github_result(event: dict, files: list[dict], extraction: GitHubExtraction) -> ExtractionResult:
+def github_result(
+    event: dict, files: list[dict], extraction: GitHubExtraction, *, source_patches: dict[str, str] | None = None,
+) -> ExtractionResult:
     by_name = {file["filename"]: file for file in files}
+    patches = source_patches if source_patches is not None else {name: file["patch"] for name, file in by_name.items()}
     if extraction.is_internal_noise:
         evidence_file = by_name.get(extraction.file_path)
         if not evidence_file or not literal_quote(extraction.verbatim_snippet, evidence_file["patch"]):
@@ -254,7 +266,7 @@ def github_result(event: dict, files: list[dict], extraction: GitHubExtraction) 
             event, "CODE", "TECHNICAL_CHANGE", atom.primary_module_id, atom.canonical_statement,
             atom.verbatim_snippet, filename=atom.file_path,
         )
-        record["evidence"]["context_snippet"] = patch_context(file["patch"], atom.verbatim_snippet)
+        record["evidence"]["context_snippet"] = patch_context(patches[atom.file_path], atom.verbatim_snippet)
         atoms.append(record)
     if not atoms:
         raise ExtractionRejected(

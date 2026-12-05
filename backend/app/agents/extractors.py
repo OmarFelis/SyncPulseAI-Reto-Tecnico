@@ -44,7 +44,7 @@ async def extract_conversation(llm: LLMGateway, text: str, module_ids: list[str]
 async def analyze_github(llm: LLMGateway, files: list[dict]) -> GitHubExtraction:
     return await llm.generate_json(
         "extractor", GitHubExtraction, system_prompt=GITHUB_PROMPT,
-        user_prompt=json.dumps({"files": files}, ensure_ascii=False),
+        user_prompt=json.dumps({"files": files}, ensure_ascii=False), prefer_strict=True,
     )
 
 
@@ -60,5 +60,5 @@ async def locate_github_changes(llm: LLMGateway, indexed_files: dict[str, dict])
     ]
     return await llm.generate_json(
         "extractor", LocatedGitHubExtraction, system_prompt=GITHUB_LOCATION_PROMPT,
-        user_prompt=json.dumps({"files": files}, ensure_ascii=False),
+        user_prompt=json.dumps({"files": files}, ensure_ascii=False), prefer_strict=True,
     )

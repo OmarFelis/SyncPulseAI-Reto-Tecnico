@@ -12,7 +12,7 @@ from app.core.config import AISettings
 ModelRole = Literal["extractor", "judge"]
 Schema = TypeVar("Schema", bound=BaseModel)
 MAX_SCHEMA_ATTEMPTS = 3
-GROQ_STRUCTURED_JUDGE_MODELS = {"openai/gpt-oss-20b", "openai/gpt-oss-120b"}
+GROQ_STRUCTURED_MODELS = {"openai/gpt-oss-20b", "openai/gpt-oss-120b"}
 
 
 class AIProviderError(RuntimeError):
@@ -25,6 +25,10 @@ class InvalidProviderOutput(AIProviderError):
 
 class RejectedResponseFormat(AIProviderError):
     """Provider rejected the response-format parameter before generation."""
+
+
+class ProviderRequestTooLarge(AIProviderError):
+    """Provider rejected the size of the request."""
 
 
 class CompletionMessage(BaseModel):
@@ -115,6 +119,8 @@ async def request_provider(
         break
 
     if not response.is_success:
+        if response.status_code == 413:
+            raise ProviderRequestTooLarge(f"{service}: HTTP 413 del proveedor.")
         if path == "chat/completions":
             format_error = response_format_error(response)
             if format_error is not None:
@@ -145,12 +151,14 @@ class LLMGateway:
         return sorted(set(self.models.values()) - available)
 
     async def generate_json(
-        self, role: ModelRole, schema: type[Schema], *, system_prompt: str, user_prompt: str
+        self, role: ModelRole, schema: type[Schema], *, system_prompt: str, user_prompt: str, prefer_strict: bool = False,
     ) -> Schema:
         json_schema = schema.model_json_schema()
         model = self.models[role]
         structured = (
-            role == "judge" and self.client.base_url.host == "api.groq.com" and model in GROQ_STRUCTURED_JUDGE_MODELS
+            (role == "judge" or prefer_strict)
+            and self.client.base_url.host == "api.groq.com"
+            and model in GROQ_STRUCTURED_MODELS
         )
         json_object_instructions = (
             f"{system_prompt}\nDevuelve un único objeto JSON válido según este esquema:\n"

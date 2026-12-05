@@ -49,7 +49,13 @@ class ProjectViewTests(unittest.TestCase):
         impact = sample_impact()
         detail = impact_detail(impact)
         self.assertEqual(detail.target_module_id, "mobile-checkout")
+        self.assertIsNone(detail.simulation_run_id)
         self.assertEqual(detail.evidence_timeline[0]["event_id"], str(impact["event_id"]))
+
+    def test_impact_detail_includes_the_simulation_run_when_present(self):
+        impact = sample_impact()
+        impact["simulation_run_id"] = "run-t13"
+        self.assertEqual(impact_detail(impact).simulation_run_id, "run-t13")
 
     def test_topology_rejects_unknown_module_owners(self):
         document = COREPAY.model_dump(exclude={"slug"})

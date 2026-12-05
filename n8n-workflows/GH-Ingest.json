@@ -52,7 +52,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const {repo, jobs} = $input.first().json;\nreturn (jobs ?? []).map(job => ({json:{...job, repo, project:$env.SYNCPULSE_PROJECT_ID || 'corepay'}}));"
+        "jsCode": "const {repo, jobs} = $input.first().json;\nreturn (jobs ?? []).map(job => ({json:{...job, repo, project:$env.SYNCPULSE_GITHUB_PROJECT_ID || $env.SYNCPULSE_PROJECT_ID || 'corepay'}}));"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,

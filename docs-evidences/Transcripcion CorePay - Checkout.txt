@@ -1,0 +1,7 @@
+CorePay · Aprobación del contrato de checkout
+Asistentes: Elena, Carlos
+
+Elena: Revisamos el contrato público de mobile-checkout. Sofía, responsable de mobile-checkout, no asistió.
+Carlos: Apruebo la regla de validación del contrato de checkout.
+Elena: En el contrato público de mobile-checkout, POST /checkout debe devolver HTTP 422 si falta el campo manual_checkout_reference.
+Carlos: Confirmo que la regla queda aprobada y vigente para el siguiente cambio de mobile-checkout.

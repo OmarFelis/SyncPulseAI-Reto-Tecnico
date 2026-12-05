@@ -8,8 +8,9 @@ from bson import ObjectId
 
 from app.models.extraction import ConversationExtraction, GitHubExtraction, LocatedGitHubExtraction
 from app.models.ingest import EventState
+from app.services.ai import InvalidProviderOutput, ProviderRequestTooLarge
 from app.services.extraction import extract_github_result, process_event
-from app.services.extraction_results import ExtractionRejected, ExtractionResult, conversation_result, github_result
+from app.services.extraction_results import ExtractionRejected, ExtractionResult, conversation_result, github_result, patch_context
 from app.services.simulation_scenarios import duplicate_patch
 from scripts.seed_corepay import COREPAY
 
@@ -142,6 +143,8 @@ class GitHubGroundingTests(unittest.IsolatedAsyncioTestCase):
         initial, retry = gateway.generate_json.await_args_list
         self.assertEqual(initial.args, ("extractor", GitHubExtraction))
         self.assertEqual(retry.args, ("extractor", LocatedGitHubExtraction))
+        self.assertTrue(initial.kwargs["prefer_strict"])
+        self.assertTrue(retry.kwargs["prefer_strict"])
         file, = json.loads(retry.kwargs["user_prompt"])["files"]
         self.assertEqual((file["file_id"], file["lines"][2]["line"]), ("F1", 3))
 
@@ -151,6 +154,52 @@ class GitHubGroundingTests(unittest.IsolatedAsyncioTestCase):
         result = await extract_github_result(self.event, self.files, gateway)
         self.assertEqual(result.atoms[0]["evidence"]["verbatim_snippet"], quote)
         gateway.generate_json.assert_awaited_once()
+
+    async def test_size_or_format_errors_split_files_and_keep_grounded_atoms(self):
+        local_patch = "+.logo { margin: 0; }\n"
+        files = [*self.files, {"filename": "src/local.css", "module_ids": ["auth-service"], "patch": local_patch}]
+        local_noise = GitHubExtraction(
+            reason="Ajuste visual local.", file_path="src/local.css", verbatim_snippet=local_patch,
+            is_internal_noise=True, extracted_atoms=[],
+        )
+        quote = self.patch.splitlines()[3]
+        for error in (ProviderRequestTooLarge("HTTP 413."), InvalidProviderOutput("JSON inválido.")):
+            with self.subTest(error=type(error).__name__):
+                gateway = SimpleNamespace(generate_json=AsyncMock(side_effect=[
+                    error, self.literal_analysis(quote), local_noise,
+                ]))
+                result = await extract_github_result(self.event, files, gateway)
+                atom, = result.atoms
+                self.assertEqual(atom["evidence"]["verbatim_snippet"], quote)
+                self.assertEqual(result.state, EventState.CROSSING)
+                prompts = [json.loads(call.kwargs["user_prompt"])["files"]
+                           for call in gateway.generate_json.await_args_list]
+                self.assertEqual(prompts, [files, self.files, files[1:]])
+
+    async def test_413_splits_one_file_at_a_hunk_boundary(self):
+        last_hunk = '@@ -20 +20,2 @@ def response_headers(response):\n+    response.headers["X-Correlation-ID"] = ref\n     return response\n'
+        full_patch = self.patch + last_hunk
+        files = [{**self.files[0], "patch": full_patch}]
+        quote = last_hunk.splitlines()[1]
+        gateway = SimpleNamespace(generate_json=AsyncMock(side_effect=[
+            ProviderRequestTooLarge("Too large."),
+            self.literal_analysis(self.patch.splitlines()[2]), self.literal_analysis(quote),
+        ]))
+        result = await extract_github_result(self.event, files, gateway)
+        self.assertEqual(len(result.atoms), 2)
+        self.assertEqual(result.atoms[1]["evidence"]["verbatim_snippet"], quote)
+        self.assertIn(self.patch.splitlines()[3], result.atoms[1]["evidence"]["context_snippet"])
+        prompts = [json.loads(call.kwargs["user_prompt"])["files"][0]["patch"]
+                   for call in gateway.generate_json.await_args_list]
+        self.assertEqual(prompts, [full_patch, self.patch, last_hunk])
+
+    def test_context_caps_long_lines_while_preserving_literal_quote(self):
+        quote = '+    response.headers["X-Correlation-ID"] = ref'
+        patch = "+" + "x" * 12000 + "\n" + quote + "\n"
+        context = patch_context(patch, quote)
+        self.assertIn(quote, context)
+        self.assertIn(context, patch)
+        self.assertLess(len(context), len(patch))
 
     async def test_retry_rejects_unknown_files_invalid_ranges_and_wrong_module(self):
         locations = (

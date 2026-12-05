@@ -8,7 +8,7 @@ import httpx
 from pydantic import BaseModel, ConfigDict
 
 from app.core.config import AISettings
-from app.services.ai import AIProviderError, EmbeddingClient, LLMGateway, MAX_SCHEMA_ATTEMPTS
+from app.services.ai import AIProviderError, EmbeddingClient, LLMGateway, MAX_SCHEMA_ATTEMPTS, ProviderRequestTooLarge
 
 SETTINGS = AISettings(
     llm_base_url="https://llm.example/v1",
@@ -88,6 +88,25 @@ class GatewayTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(payloads[0]["reasoning_effort"], "low")
         self.assertEqual(payloads[1]["response_format"], {"type": "json_object"})
 
+    async def test_extractor_can_opt_in_to_strict_schema_on_supported_groq_model(self):
+        payloads = []
+
+        def provider(request):
+            payloads.append(json.loads(request.content))
+            return completion('{"verdict":"MATCH"}')
+
+        settings = replace(SETTINGS, extractor_model="openai/gpt-oss-20b")
+        for url in ("https://api.groq.com/openai/v1", SETTINGS.llm_base_url):
+            async with httpx.AsyncClient(base_url=url, transport=httpx.MockTransport(provider)) as http:
+                result = await LLMGateway(http, settings).generate_json(
+                    "extractor", Verdict, system_prompt="Return JSON.", user_prompt="Demo.", prefer_strict=True,
+                )
+            self.assertEqual(result.verdict, "MATCH")
+
+        self.assertEqual(payloads[0]["response_format"]["type"], "json_schema")
+        self.assertIs(payloads[0]["response_format"]["json_schema"]["strict"], True)
+        self.assertEqual(payloads[1]["response_format"], {"type": "json_object"})
+
     async def test_llm_retries_rate_limit_using_retry_after(self):
         requests = []
 
@@ -165,3 +184,17 @@ class GatewayTests(unittest.IsolatedAsyncioTestCase):
                 await LLMGateway(http, SETTINGS).missing_models()
 
         self.assertEqual(str(error.exception), "LLM: HTTP 401 del proveedor.")
+
+    async def test_413_is_reported_separately_without_retrying_the_same_request(self):
+        requests = []
+
+        def provider(request):
+            requests.append(request)
+            return httpx.Response(413, json={"error": "private provider detail"})
+
+        async with httpx.AsyncClient(base_url=SETTINGS.llm_base_url, transport=httpx.MockTransport(provider)) as http:
+            with self.assertRaisesRegex(ProviderRequestTooLarge, r"^LLM: HTTP 413 del proveedor\.$"):
+                await LLMGateway(http, SETTINGS).generate_json(
+                    "extractor", Verdict, system_prompt="Return JSON.", user_prompt="Large patch.",
+                )
+        self.assertEqual(len(requests), 1)

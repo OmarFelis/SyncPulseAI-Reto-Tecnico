@@ -64,26 +64,33 @@
   * **Qué falló.** En una corrida, el segundo commit de `DUPLICATE_SILENT_WIP` recuperó al primero y el juez clasificó dos implementaciones como `ALIGNED_NO_ISSUE`. En la siguiente, el commit de `auth-service` terminó con `GITHUB_NO_GROUNDED_ATOMS` antes del cruce. Ese código no distinguía entre archivo desconocido, módulo inválido y cita no literal.
   * **Lecciones aprendidas.** Acotar los veredictos según el tipo de evidencia y comprobar la compatibilidad del par al guardar el resultado. Si una cita del diff falla, reintentar con archivo y líneas numeradas, reconstruir la cita en el backend y conservar el motivo por etapa en la telemetría. Medir por separado la aceptación HTTP y la duración del procesamiento de extremo a extremo.
 
-- [ ] **T-10: Construcción y Conexión de los 3 Workflows en `n8n`**
+- [x] **T-10: Construcción y Conexión de los 3 Workflows en `n8n`**
   * **Acción:** Configurar en `n8n` los flujos `GH-Ingest` (webhook + consulta de `patch` a GitHub API), `Conv-Ingest` (Drive/Gmail limpio) y `Critical-Dispatch` (envío de correo enriquecido + callback `PATCH /internal/notifications/{id}/delivery`). Exportar respaldos `.json` a `/n8n-workflows`.
   * **Verificación:** Un impacto `CRITICAL_BLOCKER` dispara un correo real vía `n8n` y cambia `external_delivery.status` a `SENT` en MongoDB Atlas.
-  * **Avance.** Exportaciones JSON y API de despacho implementadas. Quedan pendientes la importación, las credenciales y la comprobación con GitHub, Drive, Gmail y Atlas. [Configuración y validación](../n8n-workflows/README.md)
+  * **Resultado en Atlas (2026-12-05).** La corrida final imprimió `T-10 validada.` con GitHub (`6b146fe82fd6d3ae033690d4`), Drive (`6b1466a52fd6d3ae033690ca`) y Gmail (`6b146a212fd6d3ae033690ce`) en `COMPLETED`. El webhook de GitHub se probó mediante una entrega firmada a n8n local con un commit real de `OmarFelis/Portafolio`. `Critical-Dispatch` registró `SENT` para el bloqueo crítico con el ID de Gmail `1a247ebc84a61e42`. La advertencia quedó en `SKIPPED_LOW_SEVERITY`. [Configuración y validación](../n8n-workflows/README.md)
+  * **Lección sobre la validación.** El primer verificador aceptó la existencia del patch de GitHub en Atlas aunque el evento terminara en `FAILED`. Ahora exige `COMPLETED` en los eventos indicados y muestra el código del fallo antes de iniciar el despacho. La ejecución de n8n puede indicar éxito cuando el flujo manejó un error y lo registró correctamente. La evidencia de envío es la rama de confirmación, el ID de Gmail y `external_delivery.status` en Atlas.
+  * **Lección sobre la extracción.** El límite de líneas por archivo deja abierta la posibilidad de una solicitud acumulada demasiado grande. El proveedor devolvió `413` por tamaño y luego `400` al rechazar el JSON. La extracción divide los diffs cuando corresponde, solicita un esquema estricto en modelos GPT-OSS compatibles de Groq y comprueba las citas contra el diff original. El reproceso del proyecto de prueba conserva el ID del evento.
+  * **Lección sobre la configuración.** n8n Cloud rechazó el acceso a `$env` del flujo de desarrollo. La prueba pasó en n8n local con el token OAuth de Gmail autorizado en esa instancia. Los errores de reserva, envío y callback se revisan por separado.
 
 ---
 
 ## Bloque 4: Construcción de Interfaz en Flutter Web (Horas 55 – 78)
 
-- [ ] **T-11: Mockups en Stitch AI, Sistema de Diseño y Shell de Navegación**
+- [x] **T-11: Mockups en Stitch AI, Sistema de Diseño y Shell de Navegación**
   * **Acción:** Generar y exportar las 3 pantallas de referencia en Stitch AI hacia `/docs-evidences/ui-designs`. Configurar en Flutter Web `AppTheme` oscuro (`#0B0F17` / `#131A26`), cliente HTTP con interceptor JWT, `NavigationRail` lateral y barra superior con Conmutador de Rol Demo, campana de notificaciones e indicador de salud IA.
   * **Verificación:** Cambio en vivo entre "Elena (Tech Lead)" y "Sofía (Mobile Dev)" refresca el JWT y actualiza el contador de notificaciones sin recargar el navegador.
+  * **Resultado en navegador (2026-12-05).** Flutter Web mostró el resumen de CorePay y actualizó el perfil de Elena (Tech Lead) a Sofía (Mobile Dev). Ambas bandejas mostraron `0 sin leer`. El indicador de IA mostró el servicio operativo con `openai/gpt-oss-20b` como extractor y juez. Se reutilizaron las tres referencias exportadas de Stitch. [Comandos y comprobaciones](../README.md#validar-el-frontend-y-el-cambio-de-rol-t-11)
+  * **Resultado de pruebas unitarias.** `flutter test` reportó dos pruebas aprobadas. Con respuestas simuladas, se comprobó que cada rol consulta con su propio JWT, que el contador cambia de 2 a 1 y que una respuesta tardía de Elena conserva la bandeja activa de Sofía. [Pruebas de sesión](../frontend/test/workspace_controller_test.dart)
 
-- [ ] **T-12: Pantalla Principal — Radar de Dependencias e Inspector Forense**
+- [x] **T-12: Pantalla Principal — Radar de Dependencias e Inspector Forense**
   * **Acción:** Implementar vista dividida maestro-detalle con chips de filtro, tarjetas de impacto y panel derecho con comparador lado a lado (cita conversacional vs. bloque *diff* monoespaciado coloreado) y botones de resolución (`Marcar Alineado`, `En Seguimiento`, `Descartar`).
   * **Verificación:** Seleccionar una colisión renderiza ambas evidencias legibles y resolverla actualiza la lista en tiempo real.
+  * **Resultado en navegador (2026-12-05).** En CorePay, Elena filtró los bloqueantes de `payments-api` y abrió un desvío con dos ocurrencias. El Inspector mostró la cita del acuerdo y el diff de `src/payments.py` que cambiaba HTTP 422 por HTTP 200. Tras alinearlo, el impacto apareció bajo el filtro **Alineado** con el cierre atribuido a Elena. También se descartó un punto ciego de gobernanza de `mobile-checkout`. Salió de la lista activa y su expediente conservó la cita y el registro del cierre. [Comandos y comprobaciones](../README.md#validar-el-radar-y-el-inspector-forense-t-12)
 
-- [ ] **T-13: Vistas de Auditoría de Reuniones, Mapa Topológico y Consola de Simulación**
+- [x] **T-13: Vistas de Auditoría de Reuniones, Mapa Topológico y Consola de Simulación**
   * **Acción:** Construir la vista de *Auditoría de Reuniones* (puntaje de claridad, ausencias críticas y *governance smells*), el *Mapa Topológico* consumiendo `/dependencies/graph` y el *Drawer de Simulación* con *polling* cada $2\text{ s}$ a `/ingest/events/{id}` mostrando el *stepper* de telemetría en vivo.
   * **Verificación:** Al pulsar "Ejecutar Escenario 1" desde Flutter Web, el *stepper* avanza en vivo por las etapas y al terminar ilumina en rojo el módulo `payments-api` y la alerta nueva.
+  * **Resultado en navegador.** El usuario ejecutó el escenario 1 y confirmó la finalización de la telemetría, el nodo rojo de `payments-api` y la ausencia de Carlos en la auditoría de la reunión. [Comandos y comprobaciones](../README.md#validar-auditoría-mapa-y-consola-de-simulación-t-13)
 
 ---
 

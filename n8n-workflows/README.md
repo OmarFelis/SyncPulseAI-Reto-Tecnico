@@ -92,4 +92,25 @@ En desarrollo, el enlace del correo apunta al detalle autenticado de la API. Cua
      --github-event-id ID_GITHUB --drive-event-id ID_DRIVE --gmail-event-id ID_GMAIL
    ```
 
-   Ejecuta una de las dos variantes. El script crea un bloqueo crítico y una advertencia en `t10-check`. Comprueba `SKIPPED_LOW_SEVERITY` para la advertencia y `SENT` con el ID de Gmail para el bloqueo. Con los tres IDs de ingesta imprime `T-10 validada.` Confirma también que el correo llegó al buzón. Un `202` del webhook de n8n solo indica recepción del trabajo. El estado `SENT` se escribe al recibir el callback de Gmail desde n8n.
+   Ejecuta una de las dos variantes. El verificador espera `COMPLETED` en cada evento de ingesta indicado y reporta el código de error si el procesamiento falla. Después crea un bloqueo crítico y una advertencia en `t10-check`. Comprueba `SKIPPED_LOW_SEVERITY` para la advertencia y `SENT` con el ID de Gmail para el bloqueo. Con los tres IDs de ingesta completos imprime `T-10 validada.` Confirma también que el correo llegó al buzón. Un `202` del webhook de n8n indica recepción del trabajo. El estado `SENT` se escribe al recibir el callback de Gmail desde n8n.
+
+### Repositorio de pruebas fuera de la topología de CorePay
+
+Si el diagnóstico del evento devuelve `GITHUB_NO_MAPPED_PATCH`, usa un proyecto de Atlas de desarrollo dedicado a ese repo. El verificador puede crearlo con un módulo que abarca las rutas del repositorio.
+
+```bash
+../.venv/bin/python -m scripts.verify_t07 --inspect ID_GITHUB
+../.venv/bin/python -m scripts.verify_t10 --prepare-github-project DUEÑO/REPO
+```
+
+La semilla crea `t10-github-check` y conserva los proyectos existentes. En una instancia nueva puedes configurar `SYNCPULSE_GITHUB_PROJECT_ID=t10-github-check` en el entorno de n8n antes de iniciar el contenedor. Si ya tienes el flujo publicado, cambia el campo `project` en el nodo **Eventos GitHub** a `'t10-github-check'` y vuelve a publicar. Reenvía el evento y copia su nuevo `event_id`. La clave de idempotencia incluye el proyecto, así que el mismo commit puede ingresar en el proyecto de prueba independiente.
+
+### Reprocesar la extracción de GitHub
+
+Si un evento de GitHub de `t10-github-check` falló por tamaño de solicitud o formato de salida JSON, el verificador puede volver a procesar ese documento y conservar el ID. La extracción solicita un esquema estricto en los modelos GPT-OSS compatibles de Groq y divide el diff por archivos o fragmentos si recibe `413` o si se agotan los reintentos de formato. Usa los proveedores del `.env` de desarrollo.
+
+```bash
+../.venv/bin/python -m scripts.verify_t10 --retry-github-extraction ID_GITHUB --timeout 200
+```
+
+El comando espera a que termine el pipeline antes de consultar el estado. `--timeout 200` fija el límite de esa consulta en 200 segundos (3 minutos y 20 segundos). El tiempo total del reproceso depende de la extracción y el cruce.

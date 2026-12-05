@@ -23,6 +23,7 @@ SUMMARY_IMPACT_FIELDS = {
     "project_id": 1, "impact_category": 1, "severity": 1, "confidence_score": 1, "resolution_state": 1,
     "target_module_id": 1, "occurrence_count": 1, "occurred_at": 1, "latest_evidence_at": 1,
     "affected_side.affected_module_id": 1, "affected_side.module_id": 1, "affected_side.owner_member_id": 1,
+    "simulation_run_id": 1,
 }
 SUMMARY_MEETING_FIELDS = {
     "project_id": 1, "source": 1, "title": 1, "executive_summary": 1, "occurred_at": 1, "clarity_score": 1,

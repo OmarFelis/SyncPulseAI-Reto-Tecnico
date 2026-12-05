@@ -1,5 +1,6 @@
 import asyncio
 import logging
+from collections import deque
 from datetime import datetime, timedelta, timezone
 from time import perf_counter
 
@@ -12,7 +13,7 @@ from pymongo.errors import DuplicateKeyError, PyMongoError
 
 from app.agents.extractors import analyze_github, extract_conversation, locate_github_changes
 from app.models.ingest import EventSource, EventState
-from app.services.ai import AIProviderError, EmbeddingClient, LLMGateway
+from app.services.ai import AIProviderError, EmbeddingClient, InvalidProviderOutput, LLMGateway, ProviderRequestTooLarge
 from app.services.extraction_results import (
     ExtractionRejected, ExtractionResult, conversation_result, github_extraction_from_locations, github_inputs, github_result,
 )
@@ -65,6 +66,9 @@ async def process_event(
     except ExtractionRejected as error:
         code = str(error)
         detail = error.detail
+    except InvalidProviderOutput as error:
+        code = "EXTRACTION_INVALID_OUTPUT"
+        detail = str(error)
     except AIProviderError as error:
         code = "EXTRACTION_PROVIDER_ERROR"
         detail = str(error)
@@ -108,15 +112,63 @@ async def extract_and_embed(
     return result
 
 
+def split_github_batch(files: list[dict]) -> tuple[list[dict], list[dict]] | None:
+    if len(files) > 1:
+        midpoint = len(files) // 2
+        return files[:midpoint], files[midpoint:]
+
+    file, = files
+    text = file["patch"]
+    lines = text.splitlines(keepends=True)
+    if len(lines) > 1:
+        midpoint = len(lines) // 2
+        hunks = [index for index, line in enumerate(lines) if index > 0 and line.startswith("@@ ")]
+        if hunks:
+            midpoint = min(hunks, key=lambda index: abs(index - midpoint))
+        first, second = "".join(lines[:midpoint]), "".join(lines[midpoint:])
+    elif len(text) > 2048:
+        midpoint = len(text) // 2
+        first, second = text[:midpoint], text[midpoint:]
+    else:
+        return None
+    return [{**file, "patch": first}], [{**file, "patch": second}]
+
+
 async def extract_github_result(event: dict, files: list[dict], llm: LLMGateway) -> ExtractionResult:
+    source_patches = {file["filename"]: file["patch"] for file in files}
+    batches = deque([files])
+    atoms = []
+    while batches:
+        batch = batches.popleft()
+        try:
+            result = await extract_github_batch(event, batch, llm, source_patches)
+        except (ProviderRequestTooLarge, InvalidProviderOutput):
+            divided = split_github_batch(batch)
+            if divided is None:
+                raise
+            first, second = divided
+            batches.appendleft(second)
+            batches.appendleft(first)
+        else:
+            atoms.extend(result.atoms)
+    if atoms:
+        return ExtractionResult(atoms=atoms)
+    return ExtractionResult(state=EventState.IGNORED_NOISE)
+
+
+async def extract_github_batch(
+    event: dict, files: list[dict], llm: LLMGateway, source_patches: dict[str, str],
+) -> ExtractionResult:
     analysis = await analyze_github(llm, files)
     try:
-        return github_result(event, files, analysis)
+        return github_result(event, files, analysis, source_patches=source_patches)
     except ExtractionRejected as first_error:
         indexed = {f"F{number}": file for number, file in enumerate(files, start=1)}
         locations = await locate_github_changes(llm, indexed)
         try:
-            return github_result(event, files, github_extraction_from_locations(indexed, locations))
+            return github_result(
+                event, files, github_extraction_from_locations(indexed, locations), source_patches=source_patches,
+            )
         except ExtractionRejected as retry_error:
             details = " ".join(detail for detail in (first_error.detail, retry_error.detail) if detail)
             raise ExtractionRejected(str(retry_error), details) from None
