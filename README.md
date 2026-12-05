@@ -391,3 +391,7 @@ La consola también permite ejecutar los escenarios 2 y 3. Al seleccionarlos, co
 ## Prueba manual antes del despliegue
 
 El caso de checkout empieza con una transcripción subida a Drive y un commit real en GitHub. Comprueba los flujos de n8n, el envío de Gmail, la evidencia y el cierre en Flutter con una base aislada en Atlas. [Guía de la prueba manual](docs-evidences/prueba_manual_corepay.md)
+
+## Demo desplegada para evaluación (T-14)
+
+Primero completa el despliegue y la prueba de aceptación en Render. Después prepara el recorrido de la grabación en navegador y la guía que recibirán los jurados. [Despliegue y validación de T‑14](docs-evidences/despliegue_render_t14.md) · [Guion del demo](docs-evidences/demo_desplegada.md) · [Guía del jurado](docs-evidences/guia_jurado.md)

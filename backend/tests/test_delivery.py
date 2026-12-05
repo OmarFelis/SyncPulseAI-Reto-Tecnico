@@ -74,6 +74,11 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("https://app.example.org/projects/Core%20Pay/dependencies/impact", message["message"])
         self.assertIn("+ return 200", message["message"])
         self.assertIn("Debe devolver 422.", message["message"])
+        web_message = delivery_message(
+            notification, impact, "test@example.org", "https://api.example.org/api/v1",
+            "https://demo.example.org",
+        )
+        self.assertIn("https://demo.example.org/?project=Core+Pay&impact=impact", web_message["message"])
 
 
 if __name__ == "__main__":

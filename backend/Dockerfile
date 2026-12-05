@@ -5,7 +5,8 @@ WORKDIR /app
 
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt \
-    && useradd --create-home --uid 10001 syncpulse
+    && groupadd --gid 1000 syncpulse-secrets \
+    && useradd --create-home --uid 10001 --groups syncpulse-secrets syncpulse
 
 COPY app/ app/
 COPY scripts/ scripts/

@@ -5,7 +5,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request,
 from pymongo.errors import DocumentTooLarge, PyMongoError
 
 from app.core.database import Database
-from app.core.security import AuthenticatedSession, verify_integration_secret
+from app.core.security import AppSettings, AuthenticatedSession, verify_integration_secret
 from app.models.ingest import AcceptedEvent, ConversationEvent, EventTelemetry, GitHubEvent
 from app.models.simulation import AcceptedSimulation, SimulationRequest
 from app.services.crossing import process_pipeline
@@ -82,10 +82,12 @@ async def event_telemetry(event_id: str, session: AuthenticatedSession, database
 @router.post("/simulate", status_code=status.HTTP_202_ACCEPTED)
 async def simulate(
     payload: SimulationRequest, session: AuthenticatedSession, database: Database,
-    background: BackgroundTasks, request: Request,
+    background: BackgroundTasks, request: Request, settings: AppSettings,
 ) -> AcceptedSimulation:
     if payload.project_id not in session.projects:
         raise HTTPException(status_code=403, detail="Acceso al proyecto denegado.")
+    if payload.reset_before and settings.demo_access_code:
+        raise HTTPException(status_code=403, detail="La demostración compartida conserva las corridas anteriores.")
     started_at = datetime.now(timezone.utc)
     try:
         accepted = await accept_simulation(database, payload, started_at)

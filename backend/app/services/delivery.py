@@ -2,7 +2,7 @@ import asyncio
 import logging
 import re
 from datetime import datetime, timedelta, timezone
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 import httpx
 from pymongo import ReturnDocument
@@ -90,9 +90,15 @@ async def expire_deliveries(database: AsyncDatabase, scope: dict, now: datetime)
         }})
 
 
-def delivery_message(notification: dict, impact: dict, recipient: str, app_url: str) -> dict:
+def delivery_message(notification: dict, impact: dict, recipient: str, app_url: str, web_url: str = "") -> dict:
     project_id, impact_id = notification["project_id"], notification["impact_id"]
-    link = f"{app_url}/projects/{quote(project_id, safe='')}/dependencies/{quote(impact_id, safe='')}" if app_url else ""
+    if web_url:
+        query = urlencode({"project": project_id, "impact": impact_id})
+        link = f"{web_url}/?{query}"
+    elif app_url:
+        link = f"{app_url}/projects/{quote(project_id, safe='')}/dependencies/{quote(impact_id, safe='')}"
+    else:
+        link = ""
     evidence = [side.get("verbatim_snippet") for side in (impact["origin_side"], impact["affected_side"])]
     message = [
         f"Proyecto: {project_id}",
@@ -133,7 +139,9 @@ async def handoff_delivery(
         return
     response = await client.post(
         settings.n8n_outbound_webhook_url,
-        json=delivery_message(notification, impact, recipient, settings.syncpulse_app_url),
+        json=delivery_message(
+            notification, impact, recipient, settings.syncpulse_app_url, settings.syncpulse_web_url,
+        ),
         headers={"X-Integration-Secret": settings.integration_secret},
     )
     if not response.is_success:

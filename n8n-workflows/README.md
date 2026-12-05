@@ -57,7 +57,7 @@ N8N_EXTERNAL_PROJECTS=t10-check
 SYNCPULSE_APP_URL=http://127.0.0.1:8000/api/v1
 ```
 
-En desarrollo, el enlace del correo apunta al detalle autenticado de la API. Cuando la interfaz esté disponible, usa su URL para el enlace al detalle. El trabajador procesa bloqueos críticos nuevos de proyectos Enterprise habilitados. Las simulaciones, advertencias y notificaciones históricas se quedan en la bandeja interna.
+En desarrollo, el enlace del correo puede apuntar al detalle autenticado de la API. Configura **SYNCPULSE_WEB_URL** con la URL de Flutter para que **Abrir impacto** abra el Inspector después de iniciar sesión. El trabajador procesa bloqueos críticos nuevos de proyectos Enterprise habilitados. Las simulaciones, advertencias y notificaciones históricas se quedan en la bandeja interna.
 
 ## Comprobar los tres flujos
 

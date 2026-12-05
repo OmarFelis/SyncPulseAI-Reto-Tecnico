@@ -75,6 +75,38 @@ void main() {
     expect(controller.session?.role, DemoRole.developer);
     expect(controller.notifications?.unreadCount, 1);
   });
+
+  test('la demo solicita el código y lo conserva al cambiar de rol', () async {
+    final receivedCodes = <String?>[];
+    final controller = _controller((request) async {
+      switch (request.url.path) {
+        case '/api/v1/auth/demo-session':
+          final body = jsonDecode(request.body) as Map<String, dynamic>;
+          final code = body['access_code'] as String?;
+          receivedCodes.add(code);
+          if (code != 'demo-test-code') {
+            return http.Response('{"detail":"Ingresa un código de acceso válido."}', 403);
+          }
+          return _session(_requestedRole(request));
+        case '/api/v1/projects/corepay/notifications':
+          return _inbox(0);
+        case '/api/v1/system/ai-status':
+          return _aiHealth;
+      }
+      fail('Ruta inesperada ${request.url}');
+    });
+    addTearDown(controller.dispose);
+
+    await controller.start();
+    expect(controller.demoAccessRequired, isTrue);
+    expect(controller.session, isNull);
+    await controller.unlockDemo('demo-test-code');
+    expect(controller.demoAccessRequired, isFalse);
+    expect(controller.session?.role, DemoRole.techLead);
+    await controller.selectRole(DemoRole.developer);
+    expect(controller.session?.role, DemoRole.developer);
+    expect(receivedCodes, [null, 'demo-test-code', 'demo-test-code']);
+  });
 }
 
 WorkspaceController _controller(MockClientHandler handler) => WorkspaceController(

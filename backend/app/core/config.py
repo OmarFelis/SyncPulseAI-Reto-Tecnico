@@ -22,6 +22,8 @@ class Settings:
     n8n_outbound_webhook_url: str = field(default="", repr=False)
     n8n_external_projects: tuple[str, ...] = ()
     syncpulse_app_url: str = ""
+    syncpulse_web_url: str = ""
+    demo_access_code: str = field(default="", repr=False)
 
     @classmethod
     def from_environment(cls) -> "Settings":
@@ -38,6 +40,8 @@ class Settings:
                 name.strip() for name in os.getenv("N8N_EXTERNAL_PROJECTS", "").split(",") if name.strip()
             ),
             syncpulse_app_url=os.getenv("SYNCPULSE_APP_URL", "").rstrip("/"),
+            syncpulse_web_url=os.getenv("SYNCPULSE_WEB_URL", "").rstrip("/"),
+            demo_access_code=os.getenv("DEMO_ACCESS_CODE", "").strip(),
             cors_allowed_origins=tuple(
                 origin.strip()
                 for origin in os.getenv("CORS_ALLOWED_ORIGINS", "").split(",")

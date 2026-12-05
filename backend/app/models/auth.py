@@ -1,6 +1,6 @@
 from enum import StrEnum
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, StrictInt, StrictStr
 
 
 class Role(StrEnum):
@@ -20,6 +20,7 @@ class DemoSessionRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     role: Role
+    access_code: SecretStr | None = Field(default=None, max_length=256)
 
 
 class MemberProfile(BaseModel):

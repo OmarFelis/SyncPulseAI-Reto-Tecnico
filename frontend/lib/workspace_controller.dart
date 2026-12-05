@@ -8,7 +8,7 @@ import 'radar_controller.dart';
 import 'simulation_controller.dart';
 
 class WorkspaceController extends ChangeNotifier {
-  WorkspaceController(this._api) {
+  WorkspaceController(this._api, {this.demoAccessRequired = false}) {
     simulation = SimulationController(
       _api,
       onSessionExpired: (session) {
@@ -26,6 +26,8 @@ class WorkspaceController extends ChangeNotifier {
   late final SimulationController simulation;
   final lastSimulationRun = ValueNotifier<String?>(null);
   bool _disposed = false;
+  String? _demoAccessCode;
+  bool demoAccessRequired;
 
   DemoRole requestedRole = DemoRole.techLead;
   DemoSession? session;
@@ -40,6 +42,12 @@ class WorkspaceController extends ChangeNotifier {
   String? healthError;
 
   Future<void> start() => selectRole(requestedRole, renew: true);
+
+  Future<void> unlockDemo(String code) async {
+    if (switchingRole || code.trim().isEmpty) return;
+    _demoAccessCode = code.trim();
+    await start();
+  }
 
   Future<MeetingsPage> loadMeetings(DemoSession session, int page) =>
       _projectRead(session, () => _api.meetings(session.projectId, page));
@@ -78,8 +86,9 @@ class WorkspaceController extends ChangeNotifier {
     sessionError = null;
     notifyListeners();
     try {
-      final next = await _api.demoSession(role);
+      final next = await _api.demoSession(role, accessCode: _demoAccessCode);
       if (_disposed) return;
+      demoAccessRequired = false;
       if (session?.projectId != next.projectId) lastSimulationRun.value = null;
       _api.setSession(next);
       session = next;
@@ -89,6 +98,11 @@ class WorkspaceController extends ChangeNotifier {
       _clearWorkspaceState();
     } on ApiFailure catch (error) {
       if (_disposed) return;
+      if (error.statusCode == 403) {
+        _demoAccessCode = null;
+        demoAccessRequired = true;
+        _clearSession();
+      }
       sessionError = error.statusCode == 404
           ? 'Activa ENABLE_DEMO_AUTH en FastAPI para iniciar una sesión demo.'
           : error.message;
@@ -163,11 +177,15 @@ class WorkspaceController extends ChangeNotifier {
     healthError = null;
   }
 
-  void _endExpiredSession() {
+  void _clearSession() {
     _api.setSession(null);
     session = null;
     simulation.bindSession(null);
     _clearWorkspaceState();
+  }
+
+  void _endExpiredSession() {
+    _clearSession();
     sessionError = 'La sesión demo expiró. Iníciala de nuevo.';
     notifyListeners();
   }

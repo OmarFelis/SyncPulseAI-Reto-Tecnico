@@ -1,3 +1,4 @@
+from secrets import compare_digest
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
@@ -64,6 +65,11 @@ async def ai_status(request: Request, response: Response) -> AIStatus:
 async def demo_session(
     payload: DemoSessionRequest, database: Database, settings: AppSettings, response: Response
 ) -> DemoSessionResponse:
+    if settings.demo_access_code:
+        provided = payload.access_code.get_secret_value() if payload.access_code else ""
+        if not compare_digest(provided.encode("utf-8"), settings.demo_access_code.encode("utf-8")):
+            raise HTTPException(status_code=403, detail="Ingresa un código de acceso válido.")
+
     projects = [COREPAY_PROJECT_ID]
     member = await find_member(
         database, projects, DEMO_MEMBER_IDS[payload.role], payload.role, demo_only=True

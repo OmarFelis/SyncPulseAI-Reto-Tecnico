@@ -26,8 +26,11 @@ class _SyncPulseAppState extends State<SyncPulseApp> {
       'API_BASE_URL',
       defaultValue: 'http://127.0.0.1:8000/api/v1',
     );
-    _controller = WorkspaceController(ApiClient(baseUrl));
-    unawaited(_controller.start());
+    _controller = WorkspaceController(
+      ApiClient(baseUrl),
+      demoAccessRequired: const bool.fromEnvironment('DEMO_CODE_REQUIRED'),
+    );
+    if (!_controller.demoAccessRequired) unawaited(_controller.start());
   }
 
   @override
@@ -38,6 +41,7 @@ class _SyncPulseAppState extends State<SyncPulseApp> {
 
   @override
   Widget build(BuildContext context) {
+    final link = Uri.base.queryParameters;
     return MaterialApp(
       title: 'SyncPulse AI',
       debugShowCheckedModeBanner: false,
@@ -45,7 +49,11 @@ class _SyncPulseAppState extends State<SyncPulseApp> {
       supportedLocales: const [Locale('es')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       theme: AppTheme.dark,
-      home: WorkspaceShell(controller: _controller),
+      home: WorkspaceShell(
+        controller: _controller,
+        linkedProject: link['project'],
+        linkedImpact: link['impact'],
+      ),
     );
   }
 }

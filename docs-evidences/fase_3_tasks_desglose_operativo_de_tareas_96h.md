@@ -99,6 +99,7 @@
 - [ ] **T-14: Despliegue Productivo End-to-End (Render + Gateway IA + Atlas)**
   * **Acción:** Desplegar Backend FastAPI y `n8n` (con persistencia) en Render, apuntar variables `LLM_BASE_URL` al endpoint productivo de inferencia, compilar `flutter build web` y publicarlo como *Static Site* en Render validando CORS.
   * **Verificación:** Prueba completa desde navegador en modo incógnito sobre la URL pública ejecutando simulación, resolución de dependencias y recepción de alerta vía `n8n` sin errores en consola.
+  * **Avance:** Preparados el acceso por código, el vínculo del correo al Inspector, el build de Flutter y el verificador de conectividad. Pendientes la publicación en Render y la prueba en incógnito. [Despliegue y validación](despliegue_render_t14.md)
 
 - [ ] **T-15: Empaquetado de Evidencias del SDLC y Grabación de Defensa ($\le 20\text{ min}$)**
   * **Acción:** Consolidar repositorio y carpeta de evidencias (documentos SDD `01`–`03`, matriz de *Benchmark*, diagramas de arquitectura/secuencia, diseños de Stitch AI y flujos `n8n`). Grabar video con rostro bien iluminado todo el tiempo y pantalla compartida cubriendo los 7 puntos exigidos por FractalUp.

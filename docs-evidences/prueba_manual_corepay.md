@@ -28,6 +28,7 @@ MONGODB_DB_NAME="$SYNCPULSE_MANUAL_DB" \
 N8N_EXTERNAL_PROJECTS=corepay \
 N8N_OUTBOUND_WEBHOOK_URL=http://127.0.0.1:5678/webhook/syncpulse/critical \
 SYNCPULSE_APP_URL="" \
+SYNCPULSE_WEB_URL="" \
 ENABLE_DEMO_AUTH=true ENABLE_API_DOCS=true \
 CORS_ALLOWED_ORIGINS=http://localhost:8080,http://127.0.0.1:8080 \
   ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000

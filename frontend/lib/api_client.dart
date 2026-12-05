@@ -59,6 +59,8 @@ class InboxNotification {
     required this.moduleId,
     required this.isRead,
     required this.createdAt,
+    this.impactId,
+    this.deliveryStatus,
   });
 
   factory InboxNotification.fromJson(Map<String, dynamic> json) =>
@@ -68,6 +70,9 @@ class InboxNotification {
         moduleId: json['module_id'] as String?,
         isRead: json['is_read'] as bool,
         createdAt: DateTime.parse(json['created_at'] as String),
+        impactId: json['impact_id'] as String?,
+        deliveryStatus:
+            (json['external_delivery'] as Map<String, dynamic>?)?['status'] as String?,
       );
 
   final String category;
@@ -75,6 +80,8 @@ class InboxNotification {
   final String? moduleId;
   final bool isRead;
   final DateTime createdAt;
+  final String? impactId;
+  final String? deliveryStatus;
 
   String get title => impactCategoryLabel(category);
 
@@ -132,11 +139,14 @@ class ApiClient {
 
   void setSession(DemoSession? session) => _client.token = session?.token;
 
-  Future<DemoSession> demoSession(DemoRole role) => _decode(
+  Future<DemoSession> demoSession(DemoRole role, {String? accessCode}) => _decode(
     () => _client.post(
       _base.resolve('auth/demo-session'),
       headers: const {'Content-Type': 'application/json'},
-      body: jsonEncode({'role': role.wireValue}),
+      body: jsonEncode({
+        'role': role.wireValue,
+        if (accessCode != null) 'access_code': accessCode,
+      }),
     ),
     (json) => DemoSession.fromJson(json, role),
   );

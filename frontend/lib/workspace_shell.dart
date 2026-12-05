@@ -13,9 +13,16 @@ import 'workspace_controller.dart';
 enum _Destination { overview, radar, meetings, topology, inbox }
 
 class WorkspaceShell extends StatefulWidget {
-  const WorkspaceShell({required this.controller, super.key});
+  const WorkspaceShell({
+    required this.controller,
+    this.linkedProject,
+    this.linkedImpact,
+    super.key,
+  });
 
   final WorkspaceController controller;
+  final String? linkedProject;
+  final String? linkedImpact;
 
   @override
   State<WorkspaceShell> createState() => _WorkspaceShellState();
@@ -26,12 +33,26 @@ class _WorkspaceShellState extends State<WorkspaceShell> {
   _Destination _destination = _Destination.overview;
   String? _radarModule;
   String? _radarImpact;
+  String? _radarProject;
+
+  @override
+  void initState() {
+    super.initState();
+    final impact = widget.linkedImpact;
+    final project = widget.linkedProject;
+    if (impact != null && impact.isNotEmpty && project != null && project.isNotEmpty) {
+      _destination = _Destination.radar;
+      _radarProject = project;
+      _radarImpact = impact;
+    }
+  }
 
   void _navigate(int index) {
     setState(() {
       _destination = _Destination.values[index];
       _radarModule = null;
       _radarImpact = null;
+      _radarProject = null;
     });
     if (_destination == _Destination.inbox) {
       unawaited(widget.controller.refreshInbox());
@@ -45,6 +66,7 @@ class _WorkspaceShellState extends State<WorkspaceShell> {
       _destination = _Destination.radar;
       _radarModule = module;
       _radarImpact = impact;
+      _radarProject = null;
     });
   }
 
@@ -58,12 +80,15 @@ class _WorkspaceShellState extends State<WorkspaceShell> {
     if (session != null) {
       switch (_destination) {
         case _Destination.radar:
+          final impact = _radarProject == null || _radarProject == session.projectId
+              ? _radarImpact
+              : null;
           return RadarView(
-            key: ValueKey((session, _radarModule, _radarImpact)),
+            key: ValueKey((session, _radarModule, impact)),
             workspace: controller,
             session: session,
             initialModule: _radarModule,
-            initialImpact: _radarImpact,
+            initialImpact: impact,
           );
         case _Destination.meetings:
           return MeetingView(
@@ -87,6 +112,7 @@ class _WorkspaceShellState extends State<WorkspaceShell> {
       controller: controller,
       showInbox: _destination == _Destination.inbox,
       openInbox: _openInbox,
+      openImpact: (id) => _openRadar(impact: id),
     );
   }
 
@@ -444,11 +470,13 @@ class _WorkspaceContent extends StatelessWidget {
     required this.controller,
     required this.showInbox,
     required this.openInbox,
+    required this.openImpact,
   });
 
   final WorkspaceController controller;
   final bool showInbox;
   final VoidCallback openInbox;
+  final ValueChanged<String> openImpact;
 
   @override
   Widget build(BuildContext context) {
@@ -464,11 +492,13 @@ class _WorkspaceContent extends StatelessWidget {
             constraints: const BoxConstraints(maxWidth: 460),
             child: _Panel(
               title: 'Sesión de demostración',
-              child: _PanelMessage(
-                text: error ?? 'Conectando con CorePay…',
-                busy: controller.switchingRole,
-                retry: error == null ? null : () => unawaited(controller.start()),
-              ),
+              child: controller.demoAccessRequired
+                  ? _DemoAccessForm(controller: controller)
+                  : _PanelMessage(
+                      text: error ?? 'Conectando con CorePay…',
+                      busy: controller.switchingRole,
+                      retry: error == null ? null : () => unawaited(controller.start()),
+                    ),
             ),
           ),
         ),
@@ -479,6 +509,7 @@ class _WorkspaceContent extends StatelessWidget {
       controller: controller,
       preview: !showInbox,
       openInbox: openInbox,
+      openImpact: openImpact,
     );
     final health = _HealthPanel(controller: controller);
     return SingleChildScrollView(
@@ -533,16 +564,69 @@ class _WorkspaceContent extends StatelessWidget {
   }
 }
 
+class _DemoAccessForm extends StatefulWidget {
+  const _DemoAccessForm({required this.controller});
+
+  final WorkspaceController controller;
+
+  @override
+  State<_DemoAccessForm> createState() => _DemoAccessFormState();
+}
+
+class _DemoAccessFormState extends State<_DemoAccessForm> {
+  final _code = TextEditingController();
+
+  void _submit() {
+    if (_code.text.trim().isNotEmpty) {
+      unawaited(widget.controller.unlockDemo(_code.text));
+    }
+  }
+
+  @override
+  void dispose() {
+    _code.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final busy = widget.controller.switchingRole;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: _code,
+          enabled: !busy,
+          obscureText: true,
+          textInputAction: TextInputAction.go,
+          decoration: const InputDecoration(labelText: 'Código de acceso'),
+          onSubmitted: (_) => _submit(),
+        ),
+        const SizedBox(height: 10),
+        if (widget.controller.sessionError case final error?)
+          Text(error, style: const TextStyle(color: AppTheme.muted)),
+        const SizedBox(height: 10),
+        FilledButton(
+          onPressed: busy ? null : _submit,
+          child: Text(busy ? 'Conectando…' : 'Entrar a CorePay'),
+        ),
+      ],
+    );
+  }
+}
+
 class _InboxPanel extends StatelessWidget {
   const _InboxPanel({
     required this.controller,
     required this.preview,
     required this.openInbox,
+    required this.openImpact,
   });
 
   final WorkspaceController controller;
   final bool preview;
   final VoidCallback openInbox;
+  final ValueChanged<String> openImpact;
 
   @override
   Widget build(BuildContext context) {
@@ -585,7 +669,13 @@ class _InboxPanel extends StatelessWidget {
           else ...[
             for (final item in rows) ...[
               const Divider(height: 1),
-              _NotificationRow(item: item),
+              _NotificationRow(
+                item: item,
+                onTap: switch (item.impactId) {
+                  final String id => () => openImpact(id),
+                  null => null,
+                },
+              ),
             ],
             if (!preview && page != null && items.length < page.total)
               Text(
@@ -608,9 +698,10 @@ class _InboxPanel extends StatelessWidget {
 }
 
 class _NotificationRow extends StatelessWidget {
-  const _NotificationRow({required this.item});
+  const _NotificationRow({required this.item, this.onTap});
 
   final InboxNotification item;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -620,9 +711,11 @@ class _NotificationRow extends StatelessWidget {
       if (item.moduleId case final module?) module,
       date,
       if (!item.isRead) 'Sin leer',
+      if (item.deliveryStatus == 'SENT') 'Correo confirmado',
+      if (item.deliveryStatus == 'FAILED') 'Falló el envío de correo',
     ];
     final color = item.isCritical ? AppTheme.danger : AppTheme.warning;
-    return Padding(
+    final row = Padding(
       padding: const EdgeInsets.symmetric(vertical: 13),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -653,6 +746,12 @@ class _NotificationRow extends StatelessWidget {
         ],
       ),
     );
+    return onTap == null
+        ? row
+        : InkWell(
+            onTap: onTap,
+            child: row,
+          );
   }
 }
 
